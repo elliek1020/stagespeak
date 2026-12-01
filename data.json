@@ -343,7 +343,38 @@
       "example_daily_ko": [
         "A: 그래서 너희 둘 사귀는 거야?",
         "B: 확실히 말해 둘게. 우리 그냥 친구야."
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "분명히",
+          "확실히",
+          "명확",
+          "짚고넘어",
+          "정리하",
+          "clear up",
+          "clarify",
+          "straight",
+          "be clear",
+          "make sure",
+          "understand"
+        ],
+        "more_ko": "'오해 없게 지금 확실히 해 두자'는 느낌이에요. 회의에서는 Let me make one thing clear(하나만 분명히 할게요)처럼 one thing을 넣으면 더 단호해져요.",
+        "similar": [
+          {
+            "en": "Just to be clear, …",
+            "ko": "오해 없게 말하자면…"
+          },
+          {
+            "en": "Let's get one thing straight.",
+            "ko": "하나만 확실히 하자."
+          },
+          {
+            "en": "I want to be clear about this.",
+            "ko": "이건 분명히 해 두고 싶어요."
+          }
+        ],
+        "tip_ko": "make + 무엇 + clear = 무엇을 분명하게 만들다. clear 대신 straight를 쓰면 더 구어체예요."
+      }
     },
     {
       "id": "L02",
@@ -370,7 +401,38 @@
       "example_daily_ko": [
         "A: 너 머리 핑크로 염색해 봐.",
         "B: 고마운데, 그건 내가 정할게."
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "결정",
+          "판단",
+          "정할",
+          "정하",
+          "내가정",
+          "선택은내",
+          "decide",
+          "decision",
+          "my call",
+          "choose",
+          "up to me"
+        ],
+        "more_ko": "make the call은 '최종 결정을 내리다'예요. I'll be the one to …는 '…하는 사람은 바로 나야'라는 강조라서, 주도권을 쥐고 있다는 느낌이 확 살아요.",
+        "similar": [
+          {
+            "en": "It's my call.",
+            "ko": "그건 내가 정할 일이야."
+          },
+          {
+            "en": "Your call.",
+            "ko": "네가 정해."
+          },
+          {
+            "en": "That's up to me.",
+            "ko": "그건 내가 결정해."
+          }
+        ],
+        "tip_ko": "여기서 call은 '전화'가 아니라 '결정'이에요. It's your call(네가 정해)도 같이 외워 두세요."
+      }
     },
     {
       "id": "L03",
@@ -397,7 +459,38 @@
       "example_daily_ko": [
         "A: 귀엽잖아! 왜 안 돼?",
         "B: 진짜야, 걘 내 타입 아니야."
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "타입",
+          "스타일",
+          "취향",
+          "이상형",
+          "끌리+않",
+          "관심+없",
+          "my type",
+          "not my style",
+          "not into",
+          "not attracted",
+          "not interested"
+        ],
+        "more_ko": "연애 상대로 '넌 내 스타일 아니야'라고 선을 긋는 말이에요. 일상에서는 You're not my type처럼 my를 써서 더 짧게 말해요.",
+        "similar": [
+          {
+            "en": "He's not my type.",
+            "ko": "그 사람 내 스타일 아니야."
+          },
+          {
+            "en": "I'm not really into him.",
+            "ko": "걔한테 별로 관심 없어."
+          },
+          {
+            "en": "She is so my type!",
+            "ko": "완전 내 스타일이야!"
+          }
+        ],
+        "tip_ko": "type = 이상형·스타일. 사람뿐 아니라 '나 그런 거 하는 타입 아니야(I'm not the type to…)'에도 써요."
+      }
     },
     {
       "id": "L04",
@@ -424,7 +517,42 @@
       "example_daily_ko": [
         "A: 콘서트 티켓 도전해 보자!",
         "B: 오픈하고 10분 지났는데? 가망 없어."
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "가망",
+          "가능성",
+          "승산",
+          "희망+없",
+          "기회+없",
+          "안될",
+          "안돼",
+          "불가능",
+          "어림없",
+          "no chance",
+          "hopeless",
+          "impossible",
+          "stand a chance",
+          "won't work",
+          "no hope"
+        ],
+        "more_ko": "shot은 '시도·기회'예요. no shot은 '해 볼 기회조차 없다' → '가망 없어'. 연애·시합·취업 등 경쟁 상황에 두루 써요.",
+        "similar": [
+          {
+            "en": "Not a chance.",
+            "ko": "어림도 없지."
+          },
+          {
+            "en": "We don't stand a chance.",
+            "ko": "우린 승산이 없어."
+          },
+          {
+            "en": "It's a long shot, but…",
+            "ko": "가능성은 낮지만…"
+          }
+        ],
+        "tip_ko": "shot = 기회. 반대로 Give it a shot!은 '한번 해 봐!'예요."
+      }
     },
     {
       "id": "L05",
@@ -451,7 +579,36 @@
       "example_daily_ko": [
         "A: 아이스크림을 차에 두고 왔어.",
         "B: 아 저런, 아깝다!"
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "아깝",
+          "낭비",
+          "허비",
+          "헛되",
+          "아쉽",
+          "waste",
+          "shame",
+          "pity",
+          "wasted"
+        ],
+        "more_ko": "좋은 것(시간·재능·음식·기회)이 헛되이 될 때 바로 튀어나오는 감탄이에요. What a waste of time!처럼 뒤에 of로 무엇이 아까운지 붙일 수 있어요.",
+        "similar": [
+          {
+            "en": "What a shame.",
+            "ko": "아쉽다, 안타깝다."
+          },
+          {
+            "en": "What a waste of time!",
+            "ko": "시간 아까워!"
+          },
+          {
+            "en": "Don't let it go to waste.",
+            "ko": "아깝게 버리지 마."
+          }
+        ],
+        "tip_ko": "What a + 명사! = 감탄 구조. What a day!(무슨 날이 이래!), What a relief!(다행이다!)도 같은 모양이에요."
+      }
     },
     {
       "id": "W06",
@@ -478,7 +635,40 @@
       "example_daily_ko": [
         "A: 왜 내 셔츠를 그렇게 봐?",
         "B: 기분 나빠하지 마, 근데 좀 너무 튄다."
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "기분+나쁘",
+          "기분+상하",
+          "상처받",
+          "서운",
+          "오해",
+          "언짢",
+          "화+내지",
+          "no offense",
+          "personally",
+          "upset",
+          "wrong way",
+          "don't be mad",
+          "offend"
+        ],
+        "more_ko": "듣기 싫은 말 앞에 까는 쿠션 말이에요. 보통 뒤에 but이 따라와요. Don't be offended, but… = '기분 나쁘게 듣지 말고…'",
+        "similar": [
+          {
+            "en": "No offense, but…",
+            "ko": "악의는 없는데…"
+          },
+          {
+            "en": "Don't take this the wrong way.",
+            "ko": "오해하지 말고 들어."
+          },
+          {
+            "en": "Don't take it personally.",
+            "ko": "너무 개인적으로 받아들이지 마."
+          }
+        ],
+        "tip_ko": "offend = 기분 상하게 하다. No offense(악의는 없어)가 가장 짧고 흔한 버전이에요."
+      }
     },
     {
       "id": "W07",
@@ -505,7 +695,37 @@
       "example_daily_ko": [
         "A: 걱정 마, 케이크는 내가 가져갈게.",
         "B: 그래, 다들 너만 믿는다!"
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "믿",
+          "기대",
+          "의지",
+          "달렸",
+          "맡길",
+          "rely",
+          "depend",
+          "trust",
+          "believe in",
+          "up to you"
+        ],
+        "more_ko": "'네가 해 줄 거라고 믿고 있어'라는 말이에요. 기대와 약간의 부담이 함께 들어 있어서, 일을 맡기거나 응원할 때 딱이에요.",
+        "similar": [
+          {
+            "en": "I'm relying on you.",
+            "ko": "너한테 기대고 있어."
+          },
+          {
+            "en": "It's all up to you now.",
+            "ko": "이제 다 너한테 달렸어."
+          },
+          {
+            "en": "You've got this!",
+            "ko": "넌 할 수 있어!"
+          }
+        ],
+        "tip_ko": "count on + 사람 = 그 사람을 믿고 의지하다. You can count on me(나만 믿어)로 대답해 보세요."
+      }
     },
     {
       "id": "W03",
@@ -532,7 +752,39 @@
       "example_daily_ko": [
         "A: 나 이 춤 동작 하나도 몰라.",
         "B: 긴장 풀어, 나만 따라 해."
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "따라",
+          "하는대로",
+          "시키는대로",
+          "이끄",
+          "리드",
+          "맡겨",
+          "follow me",
+          "do what i do",
+          "do as i do",
+          "copy me",
+          "let me lead",
+          "watch me"
+        ],
+        "more_ko": "lead는 '앞장, 이끄는 사람'이에요. '내가 앞장설 테니 나 보고 따라 해'라는 자신감 있는 말이라, 처음 해 보는 사람을 안심시킬 때 좋아요.",
+        "similar": [
+          {
+            "en": "Just do as I do.",
+            "ko": "나 하는 대로만 해."
+          },
+          {
+            "en": "Watch and learn.",
+            "ko": "보고 배워."
+          },
+          {
+            "en": "Let me take the lead.",
+            "ko": "제가 앞장설게요."
+          }
+        ],
+        "tip_ko": "lead는 [리:드]. 금속 '납'은 철자가 같지만 [레드]라고 읽어요."
+      }
     },
     {
       "id": "W04",
@@ -559,7 +811,39 @@
       "example_daily_ko": [
         "A: 너 영어 진짜 많이 늘었다!",
         "B: 고마워, 근데 아직 한참 멀었어."
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "갈길",
+          "멀었",
+          "멀다",
+          "멀어",
+          "한참",
+          "아직+멀",
+          "far from",
+          "not there yet",
+          "lot of work",
+          "long way",
+          "still need",
+          "more work"
+        ],
+        "more_ko": "'아직 갈 길이 멀다'. 진척이 부족하다는 걸 기분 나쁘지 않게 말할 수 있어요. 반대로 We've come a long way는 '많이 발전했다'예요.",
+        "similar": [
+          {
+            "en": "We're not there yet.",
+            "ko": "아직 목표에 못 미쳐요."
+          },
+          {
+            "en": "There's still a lot to do.",
+            "ko": "아직 할 게 많아."
+          },
+          {
+            "en": "We've come a long way.",
+            "ko": "우리 정말 많이 왔다(발전했다)."
+          }
+        ],
+        "tip_ko": "still을 넣어 We still have a long way to go라고 하면 '아직도'가 강조돼요."
+      }
     },
     {
       "id": "W05",
@@ -586,7 +870,41 @@
       "example_daily_ko": [
         "A: 케이크 딱 한 조각만 먹을 거야.",
         "B: 네가? 한 조각? 웃기지 마."
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "웃기",
+          "웃겨",
+          "말도안",
+          "어이없",
+          "농담",
+          "장난",
+          "헛소리",
+          "ridiculous",
+          "joking",
+          "kidding",
+          "nonsense",
+          "no way",
+          "give me a break",
+          "yeah right"
+        ],
+        "more_ko": "상대 말이 어이없을 때 '웃기지 마, 말도 안 돼'라고 가볍게 받아치는 말이에요. 놀리는 느낌이 있어서 친한 사이에서만 써요.",
+        "similar": [
+          {
+            "en": "Give me a break.",
+            "ko": "좀 봐줘라, 말이 되냐."
+          },
+          {
+            "en": "You've got to be kidding.",
+            "ko": "농담이지?"
+          },
+          {
+            "en": "Yeah, right.",
+            "ko": "퍽이나 그러겠다."
+          }
+        ],
+        "tip_ko": "laugh에 힘을 주고 끝을 내리면 비꼬는 느낌, 웃으면서 올리면 장난스러운 느낌이 돼요."
+      }
     },
     {
       "id": "M01",
@@ -613,7 +931,42 @@
       "example_daily_ko": [
         "A: 데이트하고 왜 이렇게 조용해?",
         "B: 그 사람 때문에… 정신이 하나도 없어."
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "어지러",
+          "어질",
+          "정신",
+          "혼미",
+          "설레",
+          "두근",
+          "아찔",
+          "빙빙",
+          "head spin",
+          "giddy",
+          "lightheaded",
+          "butterflies",
+          "crazy",
+          "weak in the knees",
+          "spin"
+        ],
+        "more_ko": "누군가 때문에 머리가 빙빙 돌 만큼 설렌다는 말이에요. 진짜 어지러울 때도 쓰지만, 사랑 노래에서는 '정신 못 차리게 설레'라는 뜻이에요.",
+        "similar": [
+          {
+            "en": "He makes my head spin.",
+            "ko": "그 사람 때문에 머리가 빙빙 돌아."
+          },
+          {
+            "en": "I get butterflies around her.",
+            "ko": "걔 옆에 있으면 가슴이 두근거려."
+          },
+          {
+            "en": "She makes me weak in the knees.",
+            "ko": "그녀 앞에선 다리에 힘이 풀려."
+          }
+        ],
+        "tip_ko": "make + 사람 + 형용사 = 사람을 ~하게 만들다. It makes me happy / nervous처럼 바꿔 써 보세요."
+      }
     },
     {
       "id": "M02",
@@ -640,7 +993,43 @@
       "example_daily_ko": [
         "A: 너희 삼촌 대학 때 여자친구가 셋이었다고?",
         "B: 응. 할머니 말로는 연애 고수였대."
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "연애고수",
+          "고수",
+          "사랑꾼",
+          "바람둥이",
+          "선수",
+          "카사노바",
+          "매력",
+          "플레이보이",
+          "player",
+          "ladies' man",
+          "ladies man",
+          "lover",
+          "charmer",
+          "casanova",
+          "romantic",
+          "flirt"
+        ],
+        "more_ko": "사랑에 관해선 기계처럼 척척인 사람 = '연애 고수, 사랑꾼'. 과장된 농담이라 웃으면서 써요. 직장에서는 피하세요.",
+        "similar": [
+          {
+            "en": "He's a real charmer.",
+            "ko": "그 사람 진짜 매력 있어."
+          },
+          {
+            "en": "He's such a player.",
+            "ko": "걔 완전 선수야(바람둥이)."
+          },
+          {
+            "en": "She's a smooth talker.",
+            "ko": "그녀는 말을 참 잘해(능청스러워)."
+          }
+        ],
+        "tip_ko": "player는 '바람둥이'라는 부정적 뉘앙스가 강하고, charmer는 칭찬에 가까워요."
+      }
     },
     {
       "id": "M03",
@@ -667,7 +1056,40 @@
       "example_daily_ko": [
         "A: 걔 메시지 봤어?",
         "B: 응! 너무 달달해서 심장 멎는 줄."
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "죽을",
+          "죽겠",
+          "미치",
+          "돌겠",
+          "견디",
+          "힘들",
+          "killing me",
+          "kill me",
+          "too much",
+          "can't take",
+          "can't handle",
+          "drives me crazy",
+          "unbearable"
+        ],
+        "more_ko": "'죽을 것 같아'처럼 감정을 과장하는 말이에요. 너무 좋아서도, 너무 힘들어서도 쓸 수 있어요. nearly(거의)가 들어가 '거의 죽을 뻔'이 돼요.",
+        "similar": [
+          {
+            "en": "It's killing me.",
+            "ko": "그것 때문에 죽겠어."
+          },
+          {
+            "en": "I can't take it anymore.",
+            "ko": "더는 못 참겠어."
+          },
+          {
+            "en": "It drives me crazy.",
+            "ko": "그것 때문에 미치겠어."
+          }
+        ],
+        "tip_ko": "My feet are killing me(발 아파 죽겠어)처럼 몸이 아플 때도 써요. kills의 [킬]에 힘을 주세요."
+      }
     },
     {
       "id": "M04",
@@ -694,7 +1116,42 @@
       "example_daily_ko": [
         "A: 여행 갈 때 음악 내가 골라도 돼?",
         "B: 그럼, 네 마음대로 해."
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "너답게",
+          "하던대로",
+          "방식",
+          "네식대로",
+          "하고+싶은",
+          "마음대로",
+          "특기",
+          "실력",
+          "보여줘",
+          "be yourself",
+          "your way",
+          "what you do best",
+          "go for it",
+          "you do you",
+          "show them"
+        ],
+        "more_ko": "'네가 제일 잘하는 걸 해, 너답게 해'라는 응원이에요. 무대에 오르기 직전, 발표 직전처럼 긴장한 사람에게 딱이에요.",
+        "similar": [
+          {
+            "en": "You do you.",
+            "ko": "너 하고 싶은 대로 해."
+          },
+          {
+            "en": "Just be yourself.",
+            "ko": "그냥 너답게 해."
+          },
+          {
+            "en": "Go get them!",
+            "ko": "가서 보여 줘!"
+          }
+        ],
+        "tip_ko": "thing = '특기, 잘하는 것'. That's not really my thing은 '그건 내 취향이 아니야'예요."
+      }
     },
     {
       "id": "M05",
@@ -721,7 +1178,45 @@
       "example_daily_ko": [
         "A: 누가 너 데리고 입장해?",
         "B: 할아버지가 손 잡고 들어가 주셔. 너무 좋아."
-      ]
+      ],
+      "quiz": {
+        "accept": [
+          "결혼식",
+          "신부",
+          "입장",
+          "넘겨",
+          "손+잡",
+          "데리고",
+          "버진로드",
+          "들키",
+          "누설",
+          "폭로",
+          "티+나",
+          "aisle",
+          "wedding",
+          "bride",
+          "hand me over",
+          "reveal",
+          "betray",
+          "expose"
+        ],
+        "more_ko": "결혼식에서 아버지(또는 가족)가 신부의 손을 잡고 입장해 신랑에게 넘겨주는 것을 give away라고 해요. 문맥 없이 쓰면 '(비밀을) 들키게 하다, 폭로하다'라는 뜻도 돼요.",
+        "similar": [
+          {
+            "en": "Will you walk me down the aisle?",
+            "ko": "나랑 같이 입장해 줄래?"
+          },
+          {
+            "en": "Your face gives you away.",
+            "ko": "얼굴에 다 티 나."
+          },
+          {
+            "en": "Don't give it away!",
+            "ko": "(스포일러) 말하지 마!"
+          }
+        ],
+        "tip_ko": "give away는 문맥이 전부예요. 결혼식 이야기면 신부 입장, 비밀 이야기면 들키다·폭로하다."
+      }
     }
   ],
   "situations": [

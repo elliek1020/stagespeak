@@ -32,6 +32,10 @@
           <span class="choice-icon" aria-hidden="true">🎭</span>
           딥 다이브<br><small>한 곡을 장면부터 따라 부르기까지</small>
         </button>
+        <button type="button" class="choice" data-mode="quiz">
+          <span class="choice-icon" aria-hidden="true">🎯</span>
+          표현 퀴즈<br><small>영어 표현만 보고 뜻 맞혀 보기</small>
+        </button>
       </div>
     </section>
 
@@ -102,6 +106,77 @@
         <div id="lyrics"></div>
       </div>
       <div id="tab-exprs" class="box panel" role="tabpanel" hidden><ul id="expr-list"></ul></div>
+    </section>
+
+    <!-- 표현 퀴즈: 영어 표현만 보고 뜻 쓰기 → 규칙 채점 → 설명·비슷한 표현 -->
+    <section id="screen-quiz" class="screen" hidden>
+      <button type="button" class="back" data-go="screen-start">← 처음으로</button>
+      <p class="eyebrow">Expression Quiz</p>
+      <h2>이 표현, 무슨 뜻일까요?</h2>
+
+      <div class="quiz-progress" aria-live="polite">
+        <span id="quiz-count">1 / 10</span>
+        <span id="quiz-score">맞힌 개수 0</span>
+        <div class="quiz-bar" aria-hidden="true"><i id="quiz-bar-fill"></i></div>
+      </div>
+
+      <!-- 문제 카드 -->
+      <article id="quiz-card" class="quiz-card">
+        <p class="quiz-label">EXPRESSION</p>
+        <p id="quiz-expr" class="quiz-expr en"></p>
+        <form id="quiz-form" class="quiz-form" autocomplete="off">
+          <label for="quiz-input">뜻을 한국어나 영어로 짧게 써 보세요</label>
+          <input type="text" id="quiz-input" maxlength="200" placeholder="예: 기분이 좋다 / I feel great">
+          <div class="quiz-actions">
+            <button type="submit" class="primary">채점하기</button>
+            <button type="button" id="btn-quiz-skip" class="ghost">모르겠어요</button>
+          </div>
+        </form>
+      </article>
+
+      <!-- 채점 결과 카드 -->
+      <article id="quiz-result" class="quiz-result" hidden>
+        <p id="quiz-verdict" class="verdict"></p>
+        <p id="quiz-mine" class="quiz-mine"></p>
+        <div class="result-grid">
+          <section class="result-block">
+            <h3 id="quiz-meaning-title">뜻</h3>
+            <p id="quiz-meaning"></p>
+          </section>
+          <section id="quiz-more-wrap" class="result-block">
+            <h3>더 알아 두기</h3>
+            <p id="quiz-more"></p>
+          </section>
+          <section id="quiz-example-wrap" class="result-block">
+            <h3>이렇게 써요</h3>
+            <div id="quiz-example" class="dialog"></div>
+          </section>
+          <section id="quiz-tip-wrap" class="result-block">
+            <h3>💡 기억 팁</h3>
+            <p id="quiz-tip"></p>
+          </section>
+          <section id="quiz-similar-wrap" class="result-block wide">
+            <h3>비슷한 상황에 바로 쓰는 표현</h3>
+            <ul id="quiz-similar" class="similar-list"></ul>
+          </section>
+        </div>
+        <p id="quiz-from" class="quiz-from"></p>
+        <div class="quiz-actions">
+          <button type="button" id="btn-quiz-next" class="primary">다음 문제 →</button>
+          <button type="button" id="btn-quiz-detail" class="ghost">영상으로 자세히 보기</button>
+        </div>
+      </article>
+
+      <!-- 끝 -->
+      <article id="quiz-end" class="quiz-card quiz-end" hidden>
+        <p class="quiz-label">RESULT</p>
+        <p id="quiz-final" class="quiz-final"></p>
+        <p id="quiz-final-msg" class="muted"></p>
+        <div class="quiz-actions">
+          <button type="button" id="btn-quiz-again" class="primary">다시 풀기</button>
+          <button type="button" class="ghost" data-go="screen-start">처음으로</button>
+        </div>
+      </article>
     </section>
 
     <!-- 내 표현함 (저장한 표현 복습) -->

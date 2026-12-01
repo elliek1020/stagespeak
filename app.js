@@ -1,5 +1,6 @@
 // StageSpeak
 // 퀵 스터디: 상황 고르기 → 그 상황의 표현들 → 표현 자세히(작품 속 장면·뜻·예문·구간 듣기)
+// 표현 퀴즈: 영어 표현만 보고 뜻 쓰기 → 키워드로 채점 → 정답이면 설명·비슷한 표현, 오답이면 정답·예문·팁
 // 딥 다이브: 작품 고르기 → 영상(+구간 반복 줄) + 탭(① 장면 ② 따라 부르기 ③ 표현) → 표현 누르면 아래에서 카드
 // 내 표현함: 카드의 🔖로 표현 + 나만의 노트 저장 → 표현함에서 복습 (이 기기 브라우저에만 저장)
 
@@ -108,7 +109,7 @@ function openExprPage(exprId, backTo) {
   state.exprBack = backTo || 'screen-situation';
   const back = $('btn-expr-back');
   back.dataset.go = state.exprBack;
-  back.textContent = state.exprBack === 'screen-archive' ? '← 내 표현함' : '← 이 상황의 다른 표현';
+  back.textContent = { 'screen-archive': '← 내 표현함', 'screen-quiz': '← 퀴즈로 돌아가기' }[state.exprBack] || '← 이 상황의 다른 표현';
   show('screen-expr');
   currentExpr = e;
   renderVideo(song, $('expr-video'), e.start_sec);
@@ -634,12 +635,151 @@ document.querySelectorAll('[data-rate]').forEach((btn) => {
   });
 });
 
+// ───────────── 표현 퀴즈 ─────────────
+// 영어 표현만 보여 주고 뜻을 쓰게 한 뒤, data.json의 정답 키워드(quiz.accept)로 채점.
+// 쓴 답은 화면에만 잠깐 보여 주고 저장하거나 밖으로 보내지 않음.
+const QUIZ_SIZE = 10;
+const quiz = { items: [], index: 0, score: 0 };
+
+// 비교용으로 다듬기: 소문자, 띄어쓰기·문장부호 없애기
+function normalize(text) {
+  return String(text || '').toLowerCase().normalize('NFC').replace(/[^0-9a-z가-힣]/g, '');
+}
+
+// 'correct' | 'wrong' | 'copy'(영어 표현을 그대로 씀)
+function gradeAnswer(e, answer) {
+  const a = normalize(answer);
+  const core = normalize(e.expression.replace(/\(.*?\)/g, ''));
+  if (core && a.includes(core)) return 'copy';
+  const ok = (e.quiz.accept || []).some((k) => k.split('+').every((part) => a.includes(normalize(part))));
+  return ok ? 'correct' : 'wrong';
+}
+
+function shuffle(list) {
+  const a = list.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function startQuiz() {
+  const pool = DATA.expressions.filter((e) => e.quiz);
+  quiz.items = shuffle(pool).slice(0, QUIZ_SIZE);
+  quiz.index = 0;
+  quiz.score = 0;
+  show('screen-quiz');
+  showQuestion();
+}
+
+function updateQuizProgress() {
+  const total = quiz.items.length;
+  $('quiz-count').textContent = `${Math.min(quiz.index + 1, total)} / ${total}`;
+  $('quiz-score').textContent = `맞힌 개수 ${quiz.score}`;
+  $('quiz-bar-fill').style.width = `${(quiz.index / total) * 100}%`;
+}
+
+function showQuestion() {
+  const e = quiz.items[quiz.index];
+  $('quiz-end').hidden = true;
+  $('quiz-result').hidden = true;
+  $('quiz-card').hidden = false;
+  $('quiz-expr').textContent = e.expression;
+  $('quiz-input').value = '';
+  updateQuizProgress();
+  $('quiz-input').focus();
+}
+
+function showResult(result, answer) {
+  const e = quiz.items[quiz.index];
+  const correct = result === 'correct';
+  if (correct) quiz.score += 1;
+  const song = findSong(e.song_id);
+
+  $('quiz-card').hidden = true;
+  const box = $('quiz-result');
+  box.hidden = false;
+  box.classList.toggle('is-correct', correct);
+  box.classList.toggle('is-wrong', !correct);
+
+  $('quiz-verdict').textContent = correct ? '✅ 정답이에요!' : (answer ? '💡 아쉬워요, 이런 뜻이에요' : '💡 정답은 이런 뜻이에요');
+  $('quiz-mine').textContent = answer ? `내 답: ${answer}` : '';
+  $('quiz-mine').hidden = !answer;
+  $('quiz-meaning-title').textContent = correct ? `${e.expression} = 이런 뜻` : `정답: ${e.expression}`;
+  $('quiz-meaning').textContent = short(e.nuance_ko);
+
+  // 정답: 더 알아 두기 + 비슷한 표현 / 오답: 예문 + 기억 팁
+  $('quiz-more').textContent = e.quiz.more_ko || '';
+  $('quiz-more-wrap').hidden = !correct;
+  $('quiz-tip').textContent = e.quiz.tip_ko || '';
+  $('quiz-tip-wrap').hidden = correct;
+  fillDialog($('quiz-example'), e.example_daily, e.example_daily_ko);
+  $('quiz-example-wrap').hidden = correct;
+  const list = $('quiz-similar');
+  list.replaceChildren(...(e.quiz.similar || []).map((s) => {
+    const li = el('li', null, 'similar');
+    li.append(el('strong', s.en, 'en'), el('span', s.ko));
+    return li;
+  }));
+  $('quiz-similar-wrap').hidden = !correct;
+
+  $('quiz-from').textContent = song ? `🎬 ${songLabel(song)}` : '';
+  $('btn-quiz-next').textContent = quiz.index + 1 < quiz.items.length ? '다음 문제 →' : '결과 보기 →';
+  $('quiz-bar-fill').style.width = `${((quiz.index + 1) / quiz.items.length) * 100}%`;
+  $('quiz-score').textContent = `맞힌 개수 ${quiz.score}`;
+  $('btn-quiz-next').focus({ preventScroll: true });
+  window.scrollTo(0, 0); // 결과(정답/오답)부터 보이게
+}
+
+function showQuizEnd() {
+  const total = quiz.items.length;
+  $('quiz-card').hidden = true;
+  $('quiz-result').hidden = true;
+  $('quiz-end').hidden = false;
+  $('quiz-count').textContent = `${total} / ${total}`;
+  $('quiz-bar-fill').style.width = '100%';
+  $('quiz-final').textContent = `${quiz.score} / ${total}`;
+  const rate = quiz.score / total;
+  $('quiz-final-msg').textContent = rate >= 0.8 ? '브라보! 무대 위 주인공 실력이에요 👏'
+    : rate >= 0.5 ? '좋아요! 틀린 표현은 영상으로 한 번 더 들어 보세요.'
+      : '괜찮아요. 퀵 스터디로 표현을 익히고 다시 도전해 봐요!';
+  $('btn-quiz-again').focus();
+}
+
+$('quiz-form').addEventListener('submit', (ev) => {
+  ev.preventDefault();
+  const answer = $('quiz-input').value.trim();
+  if (!answer) { toast('뜻을 한 단어라도 써 보세요. 모르면 "모르겠어요"를 눌러요.'); return; }
+  const e = quiz.items[quiz.index];
+  const result = gradeAnswer(e, answer);
+  if (result === 'copy') { toast('영어 표현을 그대로 쓰지 말고, 뜻을 풀어서 써 보세요.'); return; }
+  showResult(result, answer);
+});
+
+$('btn-quiz-skip').addEventListener('click', () => showResult('wrong', ''));
+
+$('btn-quiz-next').addEventListener('click', () => {
+  quiz.index += 1;
+  if (quiz.index < quiz.items.length) showQuestion();
+  else showQuizEnd();
+});
+
+$('btn-quiz-again').addEventListener('click', startQuiz);
+
+// 영상으로 자세히: 표현 페이지로 갔다가 '← 퀴즈로'로 같은 결과 화면에 돌아옴
+$('btn-quiz-detail').addEventListener('click', () => {
+  const e = quiz.items[quiz.index];
+  if (e) openExprPage(e.id, 'screen-quiz');
+});
+
 // ───────────── 화면 이동 ─────────────
 
 // ① 목적 고르기: 퀵 → 상황, 딥 → 작품
 document.querySelectorAll('[data-mode]').forEach((btn) => {
   btn.addEventListener('click', () => {
     state.mode = btn.dataset.mode;
+    if (state.mode === 'quiz') { startQuiz(); return; }
     show(state.mode === 'quick' ? 'screen-situations' : 'screen-pick');
   });
 });
