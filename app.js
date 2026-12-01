@@ -114,6 +114,7 @@ function openExprPage(exprId, backTo) {
   renderVideo(song, $('expr-video'), e.start_sec);
   $('expr-card-slot').append($('box-card'));
   fillCard(e);
+  autoPlay(e);
 }
 
 $('btn-to-song').addEventListener('click', () => {
@@ -194,6 +195,7 @@ function renderExprList(song) {
     const btn = el('button', null, 'expr-item');
     btn.type = 'button';
     btn.append(el('strong', e.expression + (BOOKMARKS[e.id] ? '  🔖' : ''), 'en'), el('span', short(e.nuance_ko)));
+    if (hasTimes(e)) btn.append(el('span', '▶ ' + mmss(e.start_sec), 'time-badge'));
     btn.addEventListener('click', () => openSheet(e.id));
     li.append(btn);
     list.append(li);
@@ -275,6 +277,7 @@ function openSheet(exprId) {
   const stage = document.querySelector('#screen-learn .stage');
   window.scrollTo(0, stage.getBoundingClientRect().top + window.scrollY - 1);
   $('btn-card-close').focus();
+  autoPlay(e);
 }
 
 // 시트를 닫아도 구간 반복은 계속 (영상 아래 줄에서 멈출 수 있음)
@@ -503,6 +506,7 @@ let player = null;      // 지금 화면의 유튜브 플레이어
 let loopTimer = null;   // 구간 반복 감시 타이머
 let rate = 1;           // 고른 재생 속도
 let currentExpr = null; // 지금 고른 표현
+let pendingExpr = null; // 영상이 준비되면 바로 재생할 표현
 
 function loadYouTubeApi() {
   return new Promise((resolve, reject) => {
@@ -542,7 +546,15 @@ function renderVideo(song, box, startSec) {
         host: 'https://www.youtube-nocookie.com',
         videoId: song.youtube_id,
         playerVars: { start: Math.floor(Number(startSec) || 0), rel: 0, playsinline: 1 },
-        events: { onReady: (ev) => ev.target.setPlaybackRate(rate) }, // 준비된 그 플레이어에 속도 적용
+        events: {
+          onReady: (ev) => {
+            ev.target.setPlaybackRate(rate); // 준비된 그 플레이어에 속도 적용
+            if (ev.target !== player) return;
+            const e = pendingExpr;
+            pendingExpr = null;
+            if (e && e === currentExpr) startLoop(e);
+          },
+        },
       });
     })
     .catch(() => {
@@ -556,12 +568,30 @@ function updateLoopBar() {
   const song = findSong(state.songId);
   const hasVideo = Boolean(song && song.youtube_id);
   const e = currentExpr;
-  const hasLoop = hasVideo && e && e.song_id === state.songId &&
-    Number.isFinite(e.start_sec) && Number.isFinite(e.end_sec);
+  const hasLoop = hasVideo && e && e.song_id === state.songId && hasTimes(e);
   $('loop-bar').hidden = !hasVideo;
   $('btn-loop').hidden = !hasLoop;
   $('loop-expr').hidden = !hasLoop;
-  $('loop-expr').textContent = hasLoop ? `“${e.expression}” 구간` : '';
+  $('loop-expr').textContent = hasLoop ? `“${e.expression}” ${mmss(e.start_sec)}~${mmss(e.end_sec)}` : '';
+}
+
+// 표현 구간(타임라인)이 있는지
+function hasTimes(e) {
+  return Number.isFinite(e.start_sec) && Number.isFinite(e.end_sec) && e.end_sec > e.start_sec;
+}
+
+function mmss(sec) {
+  return Math.floor(sec / 60) + ':' + String(Math.floor(sec % 60)).padStart(2, '0');
+}
+
+// 표현을 누르면: 그 표현이 나오는 구간으로 이동해 자동 재생 + 구간 반복
+// (영상이 아직 준비 중이면 준비되는 순간 시작)
+function autoPlay(e) {
+  pendingExpr = null;
+  const song = findSong(e.song_id);
+  if (!song || !song.youtube_id || e.song_id !== state.songId || !hasTimes(e)) return;
+  if (playerReady()) startLoop(e);
+  else pendingExpr = e;
 }
 
 function playerReady() {
@@ -581,6 +611,7 @@ function startLoop(e) {
 }
 
 function stopLoop() {
+  pendingExpr = null;
   if (loopTimer) {
     clearInterval(loopTimer);
     loopTimer = null;
