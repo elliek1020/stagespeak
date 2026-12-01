@@ -513,3 +513,11 @@ footer {
 /* 표현함 백업 */
 .backup { margin-top: 24px; }
 .backup h3 { color: var(--lavender); }
+.lyrics-note {
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  font-size: 0.85rem;
+  color: var(--lavender);
+  background: var(--lavender-soft);
+  border-radius: 10px;
+}

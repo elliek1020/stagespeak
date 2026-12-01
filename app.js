@@ -164,6 +164,8 @@ function appendStressed(parent, text, stress) {
 function renderLyrics(song) {
   const box = $('lyrics');
   box.replaceChildren();
+  // 실제 가사 발췌 전에는 "연습용 문장"이라고 분명히 알림
+  if (song.lyrics_note) box.append(el('p', '📝 ' + song.lyrics_note, 'lyrics-note'));
   song.chunks.forEach((chunk) => {
     const line = el('p', null, 'lyric-line');
     chunk.parts.forEach((part, idx) => {
