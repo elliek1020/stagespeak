@@ -550,14 +550,18 @@ function renderVideo(song, box, startSec) {
     });
 }
 
-// 구간 반복 줄: 고른 표현에 구간 시각과 영상이 있을 때만 보임 (AC9)
+// 영상 아래 줄 (AC9): 속도 버튼은 영상이 있으면 항상 보이고,
+// "이 구간 듣기"는 고른 표현에 구간 시각이 있을 때만 보임
 function updateLoopBar() {
+  const song = findSong(state.songId);
+  const hasVideo = Boolean(song && song.youtube_id);
   const e = currentExpr;
-  const song = e && findSong(e.song_id);
-  const ok = e && song && song.youtube_id && e.song_id === state.songId &&
+  const hasLoop = hasVideo && e && e.song_id === state.songId &&
     Number.isFinite(e.start_sec) && Number.isFinite(e.end_sec);
-  $('loop-bar').hidden = !ok;
-  $('loop-expr').textContent = ok ? `“${e.expression}” 구간` : '';
+  $('loop-bar').hidden = !hasVideo;
+  $('btn-loop').hidden = !hasLoop;
+  $('loop-expr').hidden = !hasLoop;
+  $('loop-expr').textContent = hasLoop ? `“${e.expression}” 구간` : '';
 }
 
 function playerReady() {
