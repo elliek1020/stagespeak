@@ -1,8 +1,9 @@
 // StageSpeak
 // 퀵 스터디: 상황 고르기 → 그 상황의 표현들 → 표현 자세히(작품 속 장면·뜻·예문·구간 듣기)
-// 딥 다이브: 작품 고르기 → 영상 + 탭(① 장면 ② 따라 부르기 ③ 표현) → 표현 누르면 아래에서 카드
+// 딥 다이브: 작품 고르기 → 영상(+구간 반복 줄) + 탭(① 장면 ② 따라 부르기 ③ 표현) → 표현 누르면 아래에서 카드
+// 내 표현함: 카드의 🔖로 표현 + 나만의 노트 저장 → 표현함에서 복습 (이 기기 브라우저에만 저장)
 
-const state = { mode: null, songId: null, situationId: null, exprId: null };
+const state = { mode: null, songId: null, situationId: null, exprId: null, exprBack: 'screen-situation', archiveBack: 'screen-start' };
 let DATA = { songs: [], expressions: [], situations: [] };
 
 const MODE_LABEL = { quick: '퀵 스터디', deep: '딥 다이브' };
@@ -17,7 +18,13 @@ function el(tag, text, className) {
   return node;
 }
 
+function currentScreen() {
+  const s = document.querySelector('.screen:not([hidden])');
+  return s ? s.id : 'screen-start';
+}
+
 function show(screenId) {
+  stopLoop();
   closeSheet();
   document.querySelectorAll('.screen').forEach((s) => { s.hidden = s.id !== screenId; });
   window.scrollTo(0, 0);
@@ -27,6 +34,23 @@ const findSong = (id) => DATA.songs.find((s) => s.id === id);
 const findExpr = (id) => DATA.expressions.find((e) => e.id === id);
 const expressionsOf = (songId) => DATA.expressions.filter((e) => e.song_id === songId);
 const songLabel = (song) => `${song.emoji || ''} ${song.work_ko} · ${song.title}`.trim();
+
+// 목록에는 뉘앙스 첫 문장만
+function short(text) {
+  const t = (text || '').replace(/^\(더미\)\s*/, '');
+  const cut = t.indexOf('. ');
+  return cut > 0 ? t.slice(0, cut + 1) : t;
+}
+
+// 잠깐 떴다 사라지는 안내
+let toastTimer = null;
+function toast(msg) {
+  const t = $('toast');
+  t.textContent = msg;
+  t.hidden = false;
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.hidden = true; }, 2200);
+}
 
 // ───────────── 퀵 스터디 ─────────────
 
@@ -65,30 +89,28 @@ function openSituation(sitId) {
     btn.type = 'button';
     btn.dataset.expr = e.id;
     btn.append(
-      el('span', e.expression, 'choice-title en'),
+      el('span', e.expression + (BOOKMARKS[e.id] ? '  🔖' : ''), 'choice-title en'),
       el('small', short(e.nuance_ko)),
       el('span', song ? songLabel(song) : '', 'from')
     );
-    btn.addEventListener('click', () => openExprPage(e.id));
+    btn.addEventListener('click', () => openExprPage(e.id, 'screen-situation'));
     list.append(btn);
   });
   show('screen-situation');
 }
 
-// 목록에는 뉘앙스 첫 문장만
-function short(text) {
-  const t = (text || '').replace(/^\(더미\)\s*/, '');
-  const cut = t.indexOf('. ');
-  return cut > 0 ? t.slice(0, cut + 1) : t;
-}
-
-// ④ 표현 자세히: 영상 + 카드(화면 안에)
-function openExprPage(exprId) {
+// ④ 표현 자세히: 영상(+구간 반복 줄) + 카드(화면 안에)
+function openExprPage(exprId, backTo) {
   const e = findExpr(exprId);
   if (!e) return;
   const song = findSong(e.song_id);
   state.songId = e.song_id;
+  state.exprBack = backTo || 'screen-situation';
+  const back = $('btn-expr-back');
+  back.dataset.go = state.exprBack;
+  back.textContent = state.exprBack === 'screen-archive' ? '← 내 표현함' : '← 이 상황의 다른 표현';
   show('screen-expr');
+  currentExpr = e;
   renderVideo(song, $('expr-video'), e.start_sec);
   $('expr-card-slot').append($('box-card'));
   fillCard(e);
@@ -169,7 +191,7 @@ function renderExprList(song) {
     const li = el('li');
     const btn = el('button', null, 'expr-item');
     btn.type = 'button';
-    btn.append(el('strong', e.expression, 'en'), el('span', short(e.nuance_ko)));
+    btn.append(el('strong', e.expression + (BOOKMARKS[e.id] ? '  🔖' : ''), 'en'), el('span', short(e.nuance_ko)));
     btn.addEventListener('click', () => openSheet(e.id));
     li.append(btn);
     list.append(li);
@@ -196,6 +218,7 @@ function openSong(songId) {
   $('mode-label').textContent = `${MODE_LABEL[state.mode] || ''} · ${song.mood}`;
   $('scene-text').textContent = song.scene_ko;
   show('screen-learn');
+  currentExpr = null; // 표현을 고르기 전에는 구간 반복 줄을 숨김
   renderVideo(song, $('box-video'), song.start_sec);
   renderLyrics(song);
   renderExprList(song);
@@ -204,9 +227,14 @@ function openSong(songId) {
 
 // ───────────── 해설 카드 ─────────────
 
-function fillLines(dd, lines) {
+// 예문: 영어 한 줄 + 바로 아래 한국어 해석
+function fillDialog(dd, lines, linesKo) {
   dd.replaceChildren();
-  [].concat(lines || []).forEach((t) => dd.append(el('p', t)));
+  [].concat(lines || []).forEach((t, i) => {
+    dd.append(el('p', t, 'en-line'));
+    const ko = (linesKo || [])[i];
+    if (ko) dd.append(el('p', ko, 'ko-line'));
+  });
 }
 
 function fillCard(e) {
@@ -222,10 +250,11 @@ function fillCard(e) {
     el('p', '실제: ' + e.nuance_ko)
   );
   $('card-tip').textContent = e.intonation_tip;
-  fillLines($('card-work'), e.example_work);
-  fillLines($('card-daily'), e.example_daily);
-  // 구간 시각이 없으면 "이 구간 듣기" 숨김 (AC9)
-  $('card-loop').hidden = !(Number.isFinite(e.start_sec) && Number.isFinite(e.end_sec) && song && song.youtube_id);
+  fillDialog($('card-work'), e.example_work, e.example_work_ko);
+  fillDialog($('card-daily'), e.example_daily, e.example_daily_ko);
+  $('save-panel').hidden = true;
+  refreshBookmarkUI();
+  updateLoopBar();
   $('box-card').hidden = false;
 }
 
@@ -239,15 +268,20 @@ function openSheet(exprId) {
   fillCard(e);
   $('backdrop').hidden = false;
   card.scrollTop = 0;
+  // 영상 + 구간 반복 줄이 화면 맨 위에 오도록 올려서, 카드와 겹치지 않게
+  document.body.classList.add('sheet-open');
+  const stage = document.querySelector('#screen-learn .stage');
+  window.scrollTo(0, stage.getBoundingClientRect().top + window.scrollY - 1);
   $('btn-card-close').focus();
 }
 
+// 시트를 닫아도 구간 반복은 계속 (영상 아래 줄에서 멈출 수 있음)
 function closeSheet() {
-  stopLoop();
   const card = $('box-card');
   card.hidden = true;
   card.classList.remove('sheet');
   $('backdrop').hidden = true;
+  document.body.classList.remove('sheet-open');
 }
 
 $('btn-card-close').addEventListener('click', closeSheet);
@@ -256,11 +290,151 @@ document.addEventListener('keydown', (ev) => {
   if (ev.key === 'Escape' && $('box-card').classList.contains('sheet')) closeSheet();
 });
 
+// ───────────── 내 표현함 (북마크 + 나만의 노트) ─────────────
+// 이 기기 브라우저(localStorage)에만 저장. 서버로 보내지 않음.
+const BM_KEY = 'stagespeak.bookmarks';
+
+function loadBookmarks() {
+  try { return JSON.parse(localStorage.getItem(BM_KEY)) || {}; } catch { return {}; }
+}
+let BOOKMARKS = loadBookmarks();
+
+function persistBookmarks() {
+  try {
+    localStorage.setItem(BM_KEY, JSON.stringify(BOOKMARKS));
+    return true;
+  } catch {
+    toast('이 브라우저에서는 저장할 수 없어요.');
+    return false;
+  }
+}
+
+function updateArchiveCount() {
+  $('archive-count').textContent = String(Object.keys(BOOKMARKS).filter(findExpr).length);
+}
+
+function refreshBookmarkUI() {
+  updateArchiveCount();
+  const e = currentExpr;
+  if (!e) return;
+  const saved = BOOKMARKS[e.id];
+  const btn = $('btn-bookmark');
+  btn.setAttribute('aria-pressed', String(Boolean(saved)));
+  btn.setAttribute('aria-label', saved ? '저장한 표현 · 노트 보기' : '내 표현함에 저장');
+  const view = $('card-note-view');
+  view.hidden = !(saved && saved.note);
+  view.textContent = saved && saved.note ? '📝 ' + saved.note : '';
+  $('btn-save').textContent = saved ? '노트 고치기' : '저장';
+  $('btn-unsave').hidden = !saved;
+}
+
+// 🔖 누르면 노트 칸 열기/닫기
+$('btn-bookmark').addEventListener('click', () => {
+  if (!currentExpr) return;
+  const panel = $('save-panel');
+  panel.hidden = !panel.hidden;
+  if (!panel.hidden) {
+    const saved = BOOKMARKS[currentExpr.id];
+    $('note-input').value = saved ? saved.note : '';
+    $('note-input').focus();
+  }
+});
+
+$('btn-save').addEventListener('click', () => {
+  const e = currentExpr;
+  if (!e) return;
+  const before = BOOKMARKS[e.id];
+  BOOKMARKS[e.id] = {
+    note: $('note-input').value.trim().slice(0, 300),
+    saved_at: before ? before.saved_at : Date.now(),
+  };
+  if (!persistBookmarks()) return;
+  $('save-panel').hidden = true;
+  refreshBookmarkUI();
+  toast(before ? '노트를 고쳤어요.' : '🔖 내 표현함에 저장했어요.');
+});
+
+function removeBookmark(exprId) {
+  if (!BOOKMARKS[exprId]) return false;
+  if (!window.confirm('이 표현을 내 표현함에서 뺄까요? 적어 둔 노트도 함께 지워져요.')) return false;
+  delete BOOKMARKS[exprId];
+  persistBookmarks();
+  toast('내 표현함에서 뺐어요.');
+  return true;
+}
+
+$('btn-unsave').addEventListener('click', () => {
+  if (!currentExpr || !removeBookmark(currentExpr.id)) return;
+  $('save-panel').hidden = true;
+  refreshBookmarkUI();
+});
+
+// 표현함 화면: 최근 저장한 순서, 뜻은 접어 두고 떠올린 뒤 펼쳐 보기
+function renderArchive() {
+  const list = $('archive-list');
+  list.replaceChildren();
+  const items = Object.entries(BOOKMARKS)
+    .filter(([id]) => findExpr(id))
+    .sort((a, b) => b[1].saved_at - a[1].saved_at);
+  updateArchiveCount();
+  if (!items.length) {
+    list.append(el('li', '아직 저장한 표현이 없어요. 표현 카드의 🔖를 눌러 마음에 드는 표현을 모아 보세요.', 'muted empty'));
+    return;
+  }
+  items.forEach(([id, bm]) => {
+    const e = findExpr(id);
+    const song = findSong(e.song_id);
+    const li = el('li', null, 'archive-item');
+    const date = new Date(bm.saved_at).toLocaleDateString('ko-KR', { month: 'long', day: 'numeric' });
+    li.append(
+      el('p', `${song ? songLabel(song) : ''} · ${date} 저장`, 'eyebrow'),
+      el('h3', e.expression, 'en archive-expr'),
+      bm.note ? el('p', '📝 ' + bm.note, 'note-view') : el('p', '노트 없음', 'muted small')
+    );
+    const details = el('details', null, 'reveal');
+    details.append(el('summary', '뜻 확인하기'));
+    details.append(el('p', short(e.nuance_ko)));
+    const dlg = el('div', null, 'dialog');
+    fillDialog(dlg, e.example_daily, e.example_daily_ko);
+    details.append(dlg);
+    li.append(details);
+
+    const actions = el('div', null, 'archive-actions');
+    const open = el('button', '자세히 · 노트 고치기', 'ghost');
+    open.type = 'button';
+    open.addEventListener('click', () => openExprPage(id, 'screen-archive'));
+    const del = el('button', '빼기', 'ghost danger');
+    del.type = 'button';
+    del.addEventListener('click', () => { if (removeBookmark(id)) renderArchive(); });
+    actions.append(open, del);
+    li.append(actions);
+    list.append(li);
+  });
+}
+
+$('btn-archive').addEventListener('click', () => {
+  const now = currentScreen();
+  if (now !== 'screen-archive') state.archiveBack = now;
+  if (player && player.destroy) player.destroy();
+  player = null;
+  renderArchive();
+  show('screen-archive');
+});
+
+// 표현함에서 돌아가기: 영상이 있던 화면은 다시 그려서 복원
+$('btn-archive-back').addEventListener('click', () => {
+  const to = state.archiveBack;
+  if (to === 'screen-learn' && state.songId) openSong(state.songId);
+  else if (to === 'screen-expr' && state.exprId) openExprPage(state.exprId, state.exprBack);
+  else if (to === 'screen-situation' && state.situationId) openSituation(state.situationId);
+  else show(to || 'screen-start');
+});
+
 // ───────────── 영상 (YouTube IFrame Player API: 구간 이동·속도 조절) ─────────────
 let player = null;      // 지금 화면의 유튜브 플레이어
 let loopTimer = null;   // 구간 반복 감시 타이머
 let rate = 1;           // 고른 재생 속도
-let currentExpr = null; // 카드에 열린 표현
+let currentExpr = null; // 지금 고른 표현
 
 function loadYouTubeApi() {
   return new Promise((resolve, reject) => {
@@ -277,12 +451,14 @@ function loadYouTubeApi() {
   });
 }
 
-// youtube_id가 있으면 공식 영상 임베드, 없으면 안내 문구
+// youtube_id가 있으면 공식 영상 임베드, 없으면 안내 문구. 구간 반복 줄은 영상 바로 아래로.
 function renderVideo(song, box, startSec) {
   stopLoop();
   if (player && player.destroy) player.destroy();
   player = null;
   document.querySelectorAll('.video-box').forEach((b) => b.replaceChildren());
+  box.after($('loop-bar'));
+  updateLoopBar();
   if (!song || !song.youtube_id) {
     box.append(el('p', '🎬 공식 영상은 실제 콘텐츠 단계에서 연결돼요.', 'muted video-empty'));
     return;
@@ -298,7 +474,7 @@ function renderVideo(song, box, startSec) {
         host: 'https://www.youtube-nocookie.com',
         videoId: song.youtube_id,
         playerVars: { start: Math.floor(Number(startSec) || 0), rel: 0, playsinline: 1 },
-        events: { onReady: () => player.setPlaybackRate(rate) },
+        events: { onReady: (ev) => ev.target.setPlaybackRate(rate) }, // 준비된 그 플레이어에 속도 적용
       });
     })
     .catch(() => {
@@ -306,13 +482,23 @@ function renderVideo(song, box, startSec) {
     });
 }
 
+// 구간 반복 줄: 고른 표현에 구간 시각과 영상이 있을 때만 보임 (AC9)
+function updateLoopBar() {
+  const e = currentExpr;
+  const song = e && findSong(e.song_id);
+  const ok = e && song && song.youtube_id && e.song_id === state.songId &&
+    Number.isFinite(e.start_sec) && Number.isFinite(e.end_sec);
+  $('loop-bar').hidden = !ok;
+  $('loop-expr').textContent = ok ? `“${e.expression}” 구간` : '';
+}
+
 function playerReady() {
   return player && typeof player.seekTo === 'function';
 }
 
-// 🔁 이 구간 듣기: 표현 구간(start_sec~end_sec)을 반복 재생 (AC9)
+// 🔁 이 구간 듣기: 표현 구간(start_sec~end_sec)을 반복 재생
 function startLoop(e) {
-  if (!playerReady()) return;
+  if (!playerReady()) { toast('영상이 준비되는 중이에요. 잠시 후 다시 눌러 주세요.'); return; }
   stopLoop();
   player.seekTo(e.start_sec, true);
   player.playVideo();
@@ -361,12 +547,15 @@ $('btn-unsure').addEventListener('click', () => {
   if (def) openSong(def.id);
 });
 
-// 뒤로 가기 (영상은 멈추고 정리)
+// 뒤로 가기 (영상은 멈추고 정리). 목적지는 누를 때의 data-go를 읽음
 document.querySelectorAll('[data-go]').forEach((btn) => {
   btn.addEventListener('click', () => {
     if (player && player.destroy) player.destroy();
     player = null;
-    show(btn.dataset.go);
+    const to = btn.dataset.go;
+    if (to === 'screen-archive') renderArchive();
+    if (to === 'screen-situation' && state.situationId) { openSituation(state.situationId); return; }
+    show(to);
   });
 });
 
@@ -380,6 +569,7 @@ fetch('data.json')
     DATA = data;
     renderWorkList();
     renderSituations();
+    updateArchiveCount();
   })
   .catch((err) => {
     console.error(err);

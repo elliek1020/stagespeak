@@ -8,6 +8,15 @@
 </head>
 <body>
   <main>
+    <!-- 위 막대: 처음으로 · 내 표현함 -->
+    <header class="topbar">
+      <button type="button" class="brand" data-go="screen-start">StageSpeak</button>
+      <button type="button" id="btn-archive" class="archive-btn">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>
+        내 표현함 <span id="archive-count" class="count">0</span>
+      </button>
+    </header>
+
     <!-- 화면 ① 시작: 학습 목적 고르기 -->
     <section id="screen-start" class="screen">
       <p class="eyebrow">Musical English</p>
@@ -45,8 +54,8 @@
 
     <!-- 퀵 ④ 표현 자세히 -->
     <section id="screen-expr" class="screen" hidden>
-      <button type="button" class="back" data-go="screen-situation">← 이 상황의 다른 표현</button>
-      <div id="expr-video" class="box video-box"></div>
+      <button type="button" id="btn-expr-back" class="back" data-go="screen-situation">← 이 상황의 다른 표현</button>
+      <div class="stage"><div id="expr-video" class="box video-box"></div></div>
       <div id="expr-card-slot"></div>
       <button type="button" id="btn-to-song" class="link">이 곡 전체 배우기 (딥 다이브) →</button>
     </section>
@@ -62,13 +71,25 @@
       <button type="button" id="btn-unsure" class="link">잘 모르겠어요 → 추천받기</button>
     </section>
 
-    <!-- 딥 ③ 학습: 영상은 위에 고정, 나머지는 탭으로 하나씩 -->
+    <!-- 딥 ③ 학습: 영상(+구간 반복 줄)은 위에 고정, 나머지는 탭으로 하나씩 -->
     <section id="screen-learn" class="screen" hidden>
       <button type="button" class="back" data-go="screen-pick">← 다른 곡 고르기</button>
       <p id="mode-label" class="eyebrow">모드</p>
       <h2 id="song-title">곡 제목</h2>
 
-      <div id="box-video" class="box video-box"></div>
+      <div class="stage">
+        <div id="box-video" class="box video-box"></div>
+        <!-- 구간 반복·속도: 영상 바로 아래 (app.js가 지금 보이는 영상 아래로 옮김) -->
+        <div id="loop-bar" class="loop" hidden>
+          <span id="loop-expr" class="loop-expr"></span>
+          <button type="button" id="btn-loop">🔁 이 구간 듣기</button>
+          <span class="speed" role="group" aria-label="재생 속도">
+            <button type="button" data-rate="0.5">0.5×</button>
+            <button type="button" data-rate="0.75">0.75×</button>
+            <button type="button" data-rate="1" aria-pressed="true">1×</button>
+          </span>
+        </div>
+      </div>
 
       <div class="tabs" role="tablist" aria-label="학습 순서">
         <button type="button" role="tab" data-tab="tab-scene">① 장면</button>
@@ -83,12 +104,37 @@
       <div id="tab-exprs" class="box panel" role="tabpanel" hidden><ul id="expr-list"></ul></div>
     </section>
 
+    <!-- 내 표현함 (저장한 표현 복습) -->
+    <section id="screen-archive" class="screen" hidden>
+      <button type="button" id="btn-archive-back" class="back">← 돌아가기</button>
+      <p class="eyebrow">My Archive</p>
+      <h2>내 표현함</h2>
+      <p class="muted">뜻을 떠올려 본 뒤 '뜻 확인하기'를 눌러 복습해요. 저장한 표현과 노트는 이 기기 브라우저에만 남아요.</p>
+      <ul id="archive-list" class="archive-list"></ul>
+    </section>
+
     <!-- 해설 카드: 퀵에서는 화면 안에, 딥에서는 아래에서 올라오는 시트로 -->
     <div id="backdrop" hidden></div>
     <aside id="box-card" class="box card" hidden>
-      <button type="button" id="btn-card-close" class="close" aria-label="카드 닫기">✕</button>
+      <div class="card-actions">
+        <button type="button" id="btn-bookmark" class="icon-btn" aria-pressed="false" aria-label="내 표현함에 저장">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 0 1 1 1v17l-7-4.5L5 21V4a1 1 0 0 1 1-1z"/></svg>
+        </button>
+        <button type="button" id="btn-card-close" class="icon-btn close" aria-label="카드 닫기">✕</button>
+      </div>
       <p id="card-from" class="eyebrow"></p>
       <h3 id="card-expr">[표현]</h3>
+
+      <p id="card-note-view" class="note-view" hidden></p>
+      <div id="save-panel" class="save-panel" hidden>
+        <label for="note-input">나만의 노트 <span class="muted">(선택, 300자까지)</span></label>
+        <textarea id="note-input" maxlength="300" rows="3" placeholder="예: 다음 주 회의 때 써 보기 / 친구가 자주 하는 말"></textarea>
+        <div class="save-actions">
+          <button type="button" id="btn-save" class="primary">저장</button>
+          <button type="button" id="btn-unsave" class="ghost" hidden>저장 취소</button>
+        </div>
+      </div>
+
       <dl>
         <dt>작품 속 장면</dt><dd id="card-scene"></dd>
         <dt>직역 vs 실제 뉘앙스</dt><dd id="card-nuance">[뉘앙스]</dd>
@@ -96,15 +142,9 @@
         <dt>직장 예문</dt><dd id="card-work" class="dialog">[직장 예문]</dd>
         <dt>일상 예문</dt><dd id="card-daily" class="dialog">[일상 예문]</dd>
       </dl>
-      <div id="card-loop" class="loop">
-        <button type="button" id="btn-loop">🔁 이 구간 듣기</button>
-        <span class="speed" role="group" aria-label="재생 속도">
-          <button type="button" data-rate="0.5">0.5×</button>
-          <button type="button" data-rate="0.75">0.75×</button>
-          <button type="button" data-rate="1" aria-pressed="true">1×</button>
-        </span>
-      </div>
     </aside>
+
+    <p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
   </main>
 
   <footer>교육용 데모입니다. 가사와 영상의 저작권은 각 권리자에게 있습니다.</footer>

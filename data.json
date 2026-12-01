@@ -299,11 +299,19 @@
       "intonation_tip": "(더미) so를 길게 끌고 o-ver의 첫 음절에 힘을 줍니다. over it은 '오버릿'처럼 이어 발음합니다.",
       "example_work": [
         "A: The client changed the deadline again.",
-        "B: Honestly, I'm so over it."
+        "B: Ugh, honestly? I'm so over it."
+      ],
+      "example_work_ko": [
+        "A: 클라이언트가 마감을 또 바꿨대.",
+        "B: 아 진짜, 이제 지긋지긋하다."
       ],
       "example_daily": [
         "A: Are you still mad about the breakup?",
         "B: Nope. I'm so over it."
+      ],
+      "example_daily_ko": [
+        "A: 너 아직도 헤어진 거 때문에 화나 있어?",
+        "B: 아니. 이제 완전 신경 껐어."
       ]
     },
     {
@@ -320,9 +328,17 @@
         "A: How's the new system going?",
         "B: I think I've finally got it figured out."
       ],
+      "example_work_ko": [
+        "A: 새 시스템은 좀 어때?",
+        "B: 이제야 좀 감 잡은 것 같아."
+      ],
       "example_daily": [
-        "A: Can you use the bus app now?",
-        "B: Yep, got it all figured out."
+        "A: Did you figure out the bus app?",
+        "B: Yep, I've got it all figured out."
+      ],
+      "example_daily_ko": [
+        "A: 그 버스 앱 쓰는 법 알아냈어?",
+        "B: 응, 이제 완전 다 알겠어."
       ]
     },
     {
@@ -339,9 +355,17 @@
         "A: The printer jammed right before your meeting?",
         "B: Story of my life."
       ],
+      "example_work_ko": [
+        "A: 회의 직전에 프린터가 걸렸다고?",
+        "B: 내가 그렇지 뭐."
+      ],
       "example_daily": [
         "A: You missed the bus by ten seconds?",
         "B: Yeah. Story of my life."
+      ],
+      "example_daily_ko": [
+        "A: 10초 차이로 버스 놓쳤어?",
+        "B: 응. 내 팔자가 그렇지 뭐."
       ]
     },
     {
@@ -358,9 +382,17 @@
         "A: I've never used this report template.",
         "B: No problem, let me walk you through it."
       ],
+      "example_work_ko": [
+        "A: 저 이 보고서 양식 한 번도 안 써 봤어요.",
+        "B: 괜찮아요, 제가 하나씩 알려 드릴게요."
+      ],
       "example_daily": [
         "A: How do I set up this camera?",
         "B: Here, let me walk you through it."
+      ],
+      "example_daily_ko": [
+        "A: 이 카메라 어떻게 설정해?",
+        "B: 줘 봐, 차근차근 알려 줄게."
       ]
     },
     {
@@ -374,12 +406,20 @@
       "nuance_ko": "(더미) '그렇게 어려운 거 아니야'라는 뜻. 상대를 안심시키거나 살짝 놀릴 때 씁니다.",
       "intonation_tip": "(더미) not에 살짝, rock-에 크게 힘을 줍니다. science는 '사이언스'를 짧게.",
       "example_work": [
-        "A: I'm nervous about the new expense form.",
+        "A: I'm kinda nervous about the new expense system.",
         "B: Relax, it's not rocket science."
       ],
+      "example_work_ko": [
+        "A: 새 경비 시스템 좀 겁나요.",
+        "B: 걱정 마요, 그거 별거 아니에요."
+      ],
       "example_daily": [
-        "A: I can't cook pasta.",
+        "A: I can't even cook pasta.",
         "B: Come on, it's not rocket science."
+      ],
+      "example_daily_ko": [
+        "A: 난 파스타도 못 끓여.",
+        "B: 에이, 그거 하나도 안 어려워."
       ]
     },
     {
@@ -396,9 +436,17 @@
         "A: Should I apply for the team lead role?",
         "B: Why not? Give it a shot."
       ],
+      "example_work_ko": [
+        "A: 저 팀장 자리 지원해 볼까요?",
+        "B: 안 될 거 있어요? 한번 해 봐요."
+      ],
       "example_daily": [
         "A: I've never tried surfing.",
         "B: You should give it a shot!"
+      ],
+      "example_daily_ko": [
+        "A: 나 서핑 한 번도 안 해 봤어.",
+        "B: 일단 한번 해 봐!"
       ]
     },
     {
@@ -413,11 +461,19 @@
       "intonation_tip": "(더미) crush-에 힘을 주고 on him은 '오님'처럼 이어 발음합니다.",
       "example_work": [
         "A: Why do you keep checking the design team's channel?",
-        "B: Okay, fine, I might be crushing on someone there."
+        "B: Okay, fine. I might be crushing on someone there."
+      ],
+      "example_work_ko": [
+        "A: 너 왜 자꾸 디자인팀 채널 들어가 봐?",
+        "B: 그래, 알았어. 거기 좀 마음에 드는 사람이 있어."
       ],
       "example_daily": [
         "A: You keep smiling at your phone.",
         "B: Shh, I'm totally crushing on him."
+      ],
+      "example_daily_ko": [
+        "A: 너 폰 보면서 계속 웃는다?",
+        "B: 쉿, 나 걔한테 완전 빠졌어."
       ]
     },
     {
@@ -432,11 +488,19 @@
       "intonation_tip": "(더미) skipped a는 '스킵터'처럼 붙이고 beat를 또렷하게 끝냅니다.",
       "example_work": [
         "A: Did you see your name on the promotion list?",
-        "B: Yes! My heart skipped a beat."
+        "B: I did! My heart totally skipped a beat."
+      ],
+      "example_work_ko": [
+        "A: 승진 명단에 네 이름 봤어?",
+        "B: 봤어! 심장이 쿵 했잖아."
       ],
       "example_daily": [
         "A: He texted you first?",
         "B: I know! My heart skipped a beat."
+      ],
+      "example_daily_ko": [
+        "A: 걔가 먼저 연락했다고?",
+        "B: 그러니까! 완전 심쿵했어."
       ]
     },
     {
@@ -453,9 +517,17 @@
         "A: Is that your third coffee today?",
         "B: Don't judge me. It's Monday."
       ],
+      "example_work_ko": [
+        "A: 그거 오늘 세 번째 커피예요?",
+        "B: 뭐라 하지 마요. 월요일이잖아요."
+      ],
       "example_daily": [
         "A: You ate the whole pizza?",
         "B: Don't judge me!"
+      ],
+      "example_daily_ko": [
+        "A: 피자 한 판을 혼자 다 먹었어?",
+        "B: 아무 말 하지 마!"
       ]
     },
     {
@@ -469,12 +541,20 @@
       "nuance_ko": "(더미) '또 시작이네', '아 또야?' 같은 반복되는 일에 대한 한숨 섞인 말.",
       "intonation_tip": "(더미) go에 힘을 주고 a-gain은 끝을 내리며 한숨처럼 말합니다.",
       "example_work": [
-        "A: The printer's jammed.",
+        "A: The server's down again.",
         "B: Here we go again."
+      ],
+      "example_work_ko": [
+        "A: 서버 또 죽었대요.",
+        "B: 아, 또 시작이네."
       ],
       "example_daily": [
         "A: Mom's calling about my grades.",
         "B: Ugh, here we go again."
+      ],
+      "example_daily_ko": [
+        "A: 엄마가 성적 때문에 전화하셨어.",
+        "B: 으, 또 시작이다."
       ]
     },
     {
@@ -491,9 +571,17 @@
         "A: They want a fourth revision.",
         "B: That's it. I'm done."
       ],
+      "example_work_ko": [
+        "A: 네 번째 수정 요청 왔어요.",
+        "B: 됐어요. 저 이제 손 뗄래요."
+      ],
       "example_daily": [
         "A: One more episode?",
-        "B: No, I'm done. Bed time."
+        "B: No, I'm done. Bedtime."
+      ],
+      "example_daily_ko": [
+        "A: 한 편만 더 볼까?",
+        "B: 아니, 난 그만. 이제 잘래."
       ]
     },
     {
@@ -510,9 +598,17 @@
         "A: Are you sure the client will like this?",
         "B: Trust me on this one."
       ],
+      "example_work_ko": [
+        "A: 클라이언트가 이거 진짜 좋아할까요?",
+        "B: 이번만큼은 제 말 믿어 보세요."
+      ],
       "example_daily": [
-        "A: This restaurant looks sketchy.",
+        "A: This place looks kinda sketchy.",
         "B: Trust me on this one. Best noodles in town."
+      ],
+      "example_daily_ko": [
+        "A: 여기 좀 수상해 보이는데.",
+        "B: 이번엔 나 믿어 봐. 이 동네 국수 맛집이야."
       ]
     },
     {
@@ -526,12 +622,20 @@
       "nuance_ko": "(더미) '분명 마음에 들 거야'. 제안이나 추천을 자신 있게 건넬 때.",
       "intonation_tip": "(더미) gonna는 '거나'처럼 붙여 말하고 love를 높게 올립니다.",
       "example_work": [
-        "A: What's in the new version?",
+        "A: What's new in this version?",
         "B: You're gonna love it. It's twice as fast."
       ],
+      "example_work_ko": [
+        "A: 이번 버전은 뭐가 달라졌어요?",
+        "B: 분명 마음에 드실 거예요. 속도가 두 배예요."
+      ],
       "example_daily": [
-        "A: Is the movie good?",
+        "A: Is the movie any good?",
         "B: You're gonna love it."
+      ],
+      "example_daily_ko": [
+        "A: 그 영화 괜찮아?",
+        "B: 너 완전 좋아할 거야."
       ]
     },
     {
@@ -548,9 +652,17 @@
         "A: What's up?",
         "B: You have to hear this. We got the contract!"
       ],
+      "example_work_ko": [
+        "A: 무슨 일이에요?",
+        "B: 이거 꼭 들어 보세요. 우리 계약 따냈어요!"
+      ],
       "example_daily": [
-        "A: Why are you smiling?",
+        "A: Why are you smiling like that?",
         "B: Okay, you have to hear this."
+      ],
+      "example_daily_ko": [
+        "A: 왜 그렇게 웃어?",
+        "B: 야, 이거 들어 봐 봐."
       ]
     },
     {
@@ -567,9 +679,17 @@
         "A: You're late again.",
         "B: I know, I know. Traffic."
       ],
+      "example_work_ko": [
+        "A: 또 늦었네요.",
+        "B: 알아요, 알아요. 차가 막혀서요."
+      ],
       "example_daily": [
-        "A: That's your third coffee.",
-        "B: I know, I know."
+        "A: You said you'd text me back!",
+        "B: I know, I know. I'm sorry!"
+      ],
+      "example_daily_ko": [
+        "A: 답장한다며!",
+        "B: 알아, 알아. 미안해!"
       ]
     }
   ],
