@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StageSpeak — 뮤지컬로 배우는 실전 영어</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- 화면 ① 시작: 학습 목적 고르기 -->
+    <section id="screen-start" class="screen">
+      <h1>StageSpeak</h1>
+      <p>좋아하는 뮤지컬 넘버로 원어민 표현을 익혀요.</p>
+      <h2>오늘은 어떻게 공부할까요?</h2>
+      <div class="choices">
+        <button type="button" class="choice" data-mode="quick">퀵 스터디<br><small>5분, 바로 쓸 표현만</small></button>
+        <button type="button" class="choice" data-mode="deep">딥 다이브<br><small>장면과 감정선까지 음미하며</small></button>
+      </div>
+    </section>
+
+    <!-- 화면 ② 작품 고르기 -->
+    <section id="screen-pick" class="screen" hidden>
+      <button type="button" class="back" data-go="screen-start">← 처음으로</button>
+      <h2>어떤 작품이 끌리세요?</h2>
+      <div id="work-list" class="choices">
+        <!-- 3단계에서 data.json으로 채움. 지금은 빈 자리 -->
+        <button type="button" class="choice work" data-song="S01">작품 1</button>
+        <button type="button" class="choice work" data-song="S02">작품 2</button>
+        <button type="button" class="choice work" data-song="S03">작품 3</button>
+      </div>
+      <button type="button" id="btn-unsure" class="link">잘 모르겠어요 → 추천받기</button>
+    </section>
+
+    <!-- 화면 ③ 학습 -->
+    <section id="screen-learn" class="screen" hidden>
+      <button type="button" class="back" data-go="screen-pick">← 다른 곡 고르기</button>
+      <h2 id="song-title">곡 제목</h2>
+      <p id="mode-label" class="muted">모드</p>
+
+      <div id="learn-body">
+        <div id="box-scene" class="box">[장면 설명 칸]</div>
+        <div id="box-video" class="box">[영상 칸]</div>
+        <div id="box-lyrics" class="box">[리듬 청크 가사 칸]</div>
+        <div id="box-cardlist" class="box">[표현 카드 목록 칸 — 퀵 스터디에서 먼저]</div>
+      </div>
+
+      <aside id="box-card" class="box card" hidden>
+        <button type="button" id="btn-card-close" class="close" aria-label="카드 닫기">✕</button>
+        <h3 id="card-expr">[표현]</h3>
+        <dl>
+          <dt>직역 vs 실제 뉘앙스</dt><dd id="card-nuance">[뉘앙스]</dd>
+          <dt>억양·강세 팁</dt><dd id="card-tip">[팁]</dd>
+          <dt>직장 예문</dt><dd id="card-work">[직장 예문]</dd>
+          <dt>일상 예문</dt><dd id="card-daily">[일상 예문]</dd>
+        </dl>
+        <div id="card-loop" class="loop">
+          <button type="button" id="btn-loop">🔁 이 구간 듣기</button>
+          <span class="speed" role="group" aria-label="재생 속도">
+            <button type="button" data-rate="0.5">0.5×</button>
+            <button type="button" data-rate="0.75">0.75×</button>
+            <button type="button" data-rate="1" aria-pressed="true">1×</button>
+          </span>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <footer>교육용 데모입니다. 가사와 영상의 저작권은 각 권리자에게 있습니다.</footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
