@@ -24,10 +24,8 @@
       <button type="button" class="back" data-go="screen-start">← 처음으로</button>
       <h2>어떤 작품이 끌리세요?</h2>
       <div id="work-list" class="choices">
-        <!-- 3단계에서 data.json으로 채움. 지금은 빈 자리 -->
-        <button type="button" class="choice work" data-song="S01">작품 1</button>
-        <button type="button" class="choice work" data-song="S02">작품 2</button>
-        <button type="button" class="choice work" data-song="S03">작품 3</button>
+        <!-- app.js가 data.json을 읽어 작품 카드를 채움 -->
+        <p class="muted">작품을 불러오는 중…</p>
       </div>
       <button type="button" id="btn-unsure" class="link">잘 모르겠어요 → 추천받기</button>
     </section>
@@ -39,10 +37,10 @@
       <p id="mode-label" class="muted">모드</p>
 
       <div id="learn-body">
-        <div id="box-scene" class="box">[장면 설명 칸]</div>
-        <div id="box-video" class="box">[영상 칸]</div>
-        <div id="box-lyrics" class="box">[리듬 청크 가사 칸]</div>
-        <div id="box-cardlist" class="box">[표현 카드 목록 칸 — 퀵 스터디에서 먼저]</div>
+        <div id="box-scene" class="box"><h3>장면</h3><p id="scene-text"></p></div>
+        <div id="box-video" class="box">[영상 칸 — 4단계에서 연결]</div>
+        <div id="box-lyrics" class="box"><h3>따라 부르기</h3><div id="lyrics"></div></div>
+        <div id="box-cardlist" class="box"><h3>이 곡의 표현</h3><ul id="expr-list"></ul></div>
       </div>
 
       <aside id="box-card" class="box card" hidden>
