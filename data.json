@@ -111,14 +111,14 @@
           "line": 1,
           "parts": [
             {
-              "text": "Let's face it",
+              "text": "Don't be offended,",
               "stress": [
-                "face"
+                "fen"
               ],
-              "expr_id": "W01"
+              "expr_id": "W06"
             },
             {
-              "text": "this look is not working",
+              "text": "but this look is not working",
               "stress": [
                 "look",
                 "work"
@@ -130,17 +130,17 @@
           "line": 2,
           "parts": [
             {
-              "text": "Don't worry,",
+              "text": "I've got a plan,",
               "stress": [
-                "wor"
+                "plan"
               ]
             },
             {
-              "text": "I'll take over",
+              "text": "and I'm counting on you",
               "stress": [
-                "o"
+                "coun"
               ],
-              "expr_id": "W02"
+              "expr_id": "W07"
             }
           ]
         },
@@ -454,57 +454,57 @@
       ]
     },
     {
-      "id": "W01",
+      "id": "W06",
       "song_id": "S02",
-      "expression": "Let's face it",
-      "start_sec": null,
-      "end_sec": null,
-      "scene_ko": "글린다가 '솔직히 인정하자고'라며 자기 기준의 냉정한(그리고 웃긴) 현실 진단을 늘어놓는 대목.",
-      "literal_ko": "그것을 마주하자",
-      "nuance_ko": "'솔직히 말해서, 인정할 건 인정하자'. 듣기 불편한 사실을 꺼내기 전에 붙이는 말이에요.",
-      "intonation_tip": "face에 힘을 주고 it은 '페이싯'처럼 붙여요.",
+      "expression": "Don't be offended",
+      "start_sec": 67,
+      "end_sec": 72,
+      "scene_ko": "글린다가 엘파바의 겉모습을 '솔직하게 분석'해 주겠다며, 기분 나빠하지 말라고 먼저 말을 깔아 두는 대목.",
+      "literal_ko": "불쾌해하지 마",
+      "nuance_ko": "'기분 나쁘게 듣지 마(그런데…)'. 듣기 싫은 말을 하기 직전에 쿠션처럼 깔아 두는 말이에요. 뒤에 but이 자주 붙어요.",
+      "intonation_tip": "fen에 힘을 주고 '돈비어펜디드'처럼 이어 말해요. Don't의 t는 거의 안 들려요.",
       "example_work": [
-        "A: Can we still launch next week?",
-        "B: Let's face it. We need at least two more weeks."
+        "A: So, what did you think of my slides?",
+        "B: Don't be offended, but they need a lot fewer words."
       ],
       "example_work_ko": [
-        "A: 다음 주에 출시 아직 가능할까요?",
-        "B: 솔직히 인정하죠. 최소 2주는 더 필요해요."
+        "A: 그래서, 제 슬라이드 어땠어요?",
+        "B: 기분 나쁘게 듣지 마시고요, 글자를 훨씬 줄여야 할 것 같아요."
       ],
       "example_daily": [
-        "A: Maybe I'll start running tomorrow.",
-        "B: Let's face it, you said that last month too."
+        "A: Why are you looking at my shirt like that?",
+        "B: Don't be offended, but it's a little too bright."
       ],
       "example_daily_ko": [
-        "A: 내일부터 달리기 시작해 볼까.",
-        "B: 솔직히, 너 지난달에도 그 말 했어."
+        "A: 왜 내 셔츠를 그렇게 봐?",
+        "B: 기분 나빠하지 마, 근데 좀 너무 튄다."
       ]
     },
     {
-      "id": "W02",
+      "id": "W07",
       "song_id": "S02",
-      "expression": "take over",
-      "start_sec": null,
-      "end_sec": null,
-      "scene_ko": "변신이 필요한 사람을 보면 '내가 나서서 맡아야 직성이 풀린다'며 엘파바의 변신을 주도하는 대목.",
-      "literal_ko": "넘겨 가지다",
-      "nuance_ko": "'(일·역할을) 넘겨받다, 내가 맡다, 주도권을 잡다'. 회의·업무 인수인계에서 아주 자주 써요.",
-      "intonation_tip": "over에 힘을 주고 take와 이어 '테이코우버'처럼.",
+      "expression": "(I'm) counting on you",
+      "start_sec": 199,
+      "end_sec": 205,
+      "scene_ko": "노래가 끝나갈 무렵 나오는 말. 변신 프로젝트를 마무리하며 상대에게 기대를 거는 대목이에요. (누가 하는 말인지 영상으로 확인해 주세요)",
+      "literal_ko": "너를 세고 있어",
+      "nuance_ko": "'너만 믿는다, 너한테 달렸어'. 일을 맡기거나 응원할 때 부담 반, 믿음 반으로 하는 말이에요.",
+      "intonation_tip": "coun에 힘을 주고 on you는 '오뉴'처럼 붙여요.",
       "example_work": [
-        "A: I'm out sick tomorrow. Can someone cover the client call?",
-        "B: Don't worry, I'll take over."
+        "A: I'll have the final numbers ready by Friday.",
+        "B: Great. I'm counting on you."
       ],
       "example_work_ko": [
-        "A: 저 내일 병가예요. 고객 통화 누가 맡아 줄 수 있어요?",
-        "B: 걱정 마세요, 제가 맡을게요."
+        "A: 금요일까지 최종 수치 준비해 둘게요.",
+        "B: 좋아요. 믿고 맡길게요."
       ],
       "example_daily": [
-        "A: I can't get this tent up!",
-        "B: Here, let me take over."
+        "A: Don't worry, I'll bring the cake.",
+        "B: Okay, we're all counting on you!"
       ],
       "example_daily_ko": [
-        "A: 텐트가 도저히 안 세워져!",
-        "B: 줘 봐, 내가 할게."
+        "A: 걱정 마, 케이크는 내가 가져갈게.",
+        "B: 그래, 다들 너만 믿는다!"
       ]
     },
     {
@@ -754,11 +754,11 @@
       "emoji": "💼",
       "tag": "직장",
       "title": "회의에서 주도권을 잡을 때",
-      "desc": "일이 엉망일 때 '제가 맡을게요, 따라오세요, 결정은 제가'라고 자신 있게 정리하는 표현",
+      "desc": "일이 엉망일 때 '따라오세요, 결정은 제가, 이건 믿고 맡길게요'라고 자신 있게 정리하는 표현",
       "expr_ids": [
-        "W02",
         "W03",
         "L02",
+        "W07",
         "L01"
       ]
     },
@@ -769,7 +769,7 @@
       "title": "현실을 솔직하게 인정할 때",
       "desc": "듣기 싫어도 해야 하는 말, 부드럽지만 분명하게 꺼내는 표현",
       "expr_ids": [
-        "W01",
+        "W06",
         "W04",
         "L04"
       ]
@@ -793,7 +793,8 @@
       "desc": "긴장한 친구·동료에게 '하던 대로만 해'라고 힘을 주는 표현",
       "expr_ids": [
         "M04",
-        "W03"
+        "W03",
+        "W07"
       ]
     },
     {
