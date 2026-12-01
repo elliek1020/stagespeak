@@ -1,0 +1,178 @@
+{
+  "_note": "더미 데이터입니다. 가사 줄은 모두 지어낸 연습용 문장이며 실제 가사가 아닙니다. 6단계에서 선생님이 실제 발췌로 교체합니다.",
+  "songs": [
+    {
+      "id": "S01",
+      "work": "Kinky Boots",
+      "work_ko": "킹키부츠",
+      "title": "The History of Wrong Guys",
+      "mood": "코믹한 넋두리",
+      "emoji": "👢",
+      "is_default": false,
+      "youtube_id": "",
+      "start_sec": 0,
+      "scene_ko": "(더미) 주인공이 연애가 또 꼬였다며 친구에게 신세 한탄을 늘어놓는 장면입니다. 웃기지만 누구나 공감할 만한 현실 넋두리가 이어집니다.",
+      "chunks": [
+        { "line": 1, "parts": [
+          { "text": "So here we go again", "stress": ["here", "go"] },
+          { "text": "another Monday mess", "stress": ["Mon", "mess"] }
+        ]},
+        { "line": 2, "parts": [
+          { "text": "I'm so over it", "stress": ["o"], "expr_id": "E01" },
+          { "text": "I swear I'm done", "stress": ["swear", "done"] }
+        ]},
+        { "line": 3, "parts": [
+          { "text": "Every time I think", "stress": ["Ev", "think"] },
+          { "text": "I've finally got it figured out", "stress": ["fi", "fig", "out"], "expr_id": "E02" }
+        ]},
+        { "line": 4, "parts": [
+          { "text": "Story of my life", "stress": ["Sto", "life"], "expr_id": "E03" },
+          { "text": "and it's not even noon", "stress": ["not", "noon"] }
+        ]}
+      ]
+    },
+    {
+      "id": "S02",
+      "work": "Wicked",
+      "work_ko": "위키드",
+      "title": "Popular",
+      "mood": "유쾌한 설득·조언",
+      "emoji": "🫧",
+      "is_default": false,
+      "youtube_id": "",
+      "start_sec": 0,
+      "scene_ko": "(더미) 인기 많은 친구가 새로 사귄 친구에게 '내가 다 알려 줄게'라며 자신만만하게 조언하는 장면입니다. 설득하고 응원하는 말투가 가득합니다.",
+      "chunks": [
+        { "line": 1, "parts": [
+          { "text": "Trust me on this one", "stress": ["Trust", "one"] },
+          { "text": "you're gonna love it", "stress": ["love"] }
+        ]},
+        { "line": 2, "parts": [
+          { "text": "Let me walk you through it", "stress": ["walk", "through"], "expr_id": "E04" },
+          { "text": "step by step", "stress": ["step", "step"] }
+        ]},
+        { "line": 3, "parts": [
+          { "text": "It's not rocket science", "stress": ["rock", "sci"], "expr_id": "E05" },
+          { "text": "just a little flair", "stress": ["lit", "flair"] }
+        ]},
+        { "line": 4, "parts": [
+          { "text": "Just give it a shot", "stress": ["give", "shot"], "expr_id": "E06" },
+          { "text": "and watch what happens", "stress": ["watch", "hap"] }
+        ]}
+      ]
+    },
+    {
+      "id": "S03",
+      "work": "Mamma Mia!",
+      "work_ko": "맘마미아",
+      "title": "Honey, Honey",
+      "mood": "경쾌한 수다",
+      "emoji": "🌻",
+      "is_default": true,
+      "youtube_id": "",
+      "start_sec": 0,
+      "scene_ko": "(더미) 주인공이 친구들에게 비밀 일기 속 이야기를 신나게 털어놓는 장면입니다. 꺅꺅거리며 맞장구치는 수다 분위기가 가득합니다.",
+      "chunks": [
+        { "line": 1, "parts": [
+          { "text": "Okay, you guys", "stress": ["kay", "guys"] },
+          { "text": "you have to hear this", "stress": ["have", "hear"] }
+        ]},
+        { "line": 2, "parts": [
+          { "text": "I can't stop smiling", "stress": ["can't", "smi"] },
+          { "text": "I'm totally crushing on him", "stress": ["to", "crush"], "expr_id": "E07" }
+        ]},
+        { "line": 3, "parts": [
+          { "text": "My heart skipped a beat", "stress": ["heart", "skipped", "beat"], "expr_id": "E08" },
+          { "text": "the second he said hi", "stress": ["sec", "hi"] }
+        ]},
+        { "line": 4, "parts": [
+          { "text": "Don't judge me", "stress": ["judge"], "expr_id": "E09" },
+          { "text": "I know, I know", "stress": ["know", "know"] }
+        ]}
+      ]
+    }
+  ],
+  "expressions": [
+    {
+      "id": "E01", "song_id": "S01",
+      "expression": "I'm so over it",
+      "literal_ko": "나는 그것 위에 있다",
+      "nuance_ko": "(더미) '이제 지긋지긋해, 더는 신경 안 써'라는 뜻. 짜증과 해탈이 섞인 말투입니다.",
+      "intonation_tip": "(더미) so를 길게 끌고 o-ver의 첫 음절에 힘을 줍니다. over it은 '오버릿'처럼 이어 발음합니다.",
+      "example_work": ["A: The client changed the deadline again.", "B: Honestly, I'm so over it."],
+      "example_daily": ["A: Are you still mad about the breakup?", "B: Nope. I'm so over it."]
+    },
+    {
+      "id": "E02", "song_id": "S01",
+      "expression": "got it figured out",
+      "literal_ko": "그것을 계산해 냈다",
+      "nuance_ko": "(더미) '이제 다 알겠다, 감 잡았다'는 뜻. 문제를 해결했다고 생각할 때 씁니다.",
+      "intonation_tip": "(더미) got it은 '가릿'처럼 굴리고, fig-에 강세를 줍니다.",
+      "example_work": ["A: How's the new system going?", "B: I think I've finally got it figured out."],
+      "example_daily": ["A: Can you use the bus app now?", "B: Yep, got it all figured out."]
+    },
+    {
+      "id": "E03", "song_id": "S01",
+      "expression": "Story of my life",
+      "literal_ko": "내 인생의 이야기",
+      "nuance_ko": "(더미) '맨날 이래, 내 팔자가 그렇지'라는 자조 섞인 농담입니다.",
+      "intonation_tip": "(더미) Sto-와 life에 힘을 주고, 끝을 내리며 한숨 쉬듯 말합니다.",
+      "example_work": ["A: The printer jammed right before your meeting?", "B: Story of my life."],
+      "example_daily": ["A: You missed the bus by ten seconds?", "B: Yeah. Story of my life."]
+    },
+    {
+      "id": "E04", "song_id": "S02",
+      "expression": "Let me walk you through it",
+      "literal_ko": "내가 너를 그것을 통해 걷게 할게",
+      "nuance_ko": "(더미) '처음부터 차근차근 설명해 줄게'라는 뜻. 회사에서 업무를 안내할 때 아주 자주 씁니다.",
+      "intonation_tip": "(더미) Let me는 '레미'로 줄이고, walk와 through에 강세를 줍니다.",
+      "example_work": ["A: I've never used this report template.", "B: No problem, let me walk you through it."],
+      "example_daily": ["A: How do I set up this camera?", "B: Here, let me walk you through it."]
+    },
+    {
+      "id": "E05", "song_id": "S02",
+      "expression": "It's not rocket science",
+      "literal_ko": "그것은 로켓 과학이 아니다",
+      "nuance_ko": "(더미) '그렇게 어려운 거 아니야'라는 뜻. 상대를 안심시키거나 살짝 놀릴 때 씁니다.",
+      "intonation_tip": "(더미) not에 살짝, rock-에 크게 힘을 줍니다. science는 '사이언스'를 짧게.",
+      "example_work": ["A: I'm nervous about the new expense form.", "B: Relax, it's not rocket science."],
+      "example_daily": ["A: I can't cook pasta.", "B: Come on, it's not rocket science."]
+    },
+    {
+      "id": "E06", "song_id": "S02",
+      "expression": "Give it a shot",
+      "literal_ko": "그것에 한 발 쏴라",
+      "nuance_ko": "(더미) '한번 해 봐, 밑져야 본전이야'라는 격려입니다.",
+      "intonation_tip": "(더미) give it a는 '기비러'처럼 이어 붙이고 shot에 힘을 줍니다.",
+      "example_work": ["A: Should I apply for the team lead role?", "B: Why not? Give it a shot."],
+      "example_daily": ["A: I've never tried surfing.", "B: You should give it a shot!"]
+    },
+    {
+      "id": "E07", "song_id": "S03",
+      "expression": "crushing on someone",
+      "literal_ko": "누군가를 짓누르고 있다",
+      "nuance_ko": "(더미) '누군가에게 반했다, 짝사랑 중이다'라는 가벼운 구어체입니다.",
+      "intonation_tip": "(더미) crush-에 힘을 주고 on him은 '오님'처럼 이어 발음합니다.",
+      "example_work": ["A: Why do you keep checking the design team's channel?", "B: Okay, fine, I might be crushing on someone there."],
+      "example_daily": ["A: You keep smiling at your phone.", "B: Shh, I'm totally crushing on him."]
+    },
+    {
+      "id": "E08", "song_id": "S03",
+      "expression": "My heart skipped a beat",
+      "literal_ko": "내 심장이 한 박자를 건너뛰었다",
+      "nuance_ko": "(더미) '심쿵했어, 깜짝 놀랐어'라는 뜻. 설렘과 놀람 둘 다에 씁니다.",
+      "intonation_tip": "(더미) skipped a는 '스킵터'처럼 붙이고 beat를 또렷하게 끝냅니다.",
+      "example_work": ["A: Did you see your name on the promotion list?", "B: Yes! My heart skipped a beat."],
+      "example_daily": ["A: He texted you first?", "B: I know! My heart skipped a beat."]
+    },
+    {
+      "id": "E09", "song_id": "S03",
+      "expression": "Don't judge me",
+      "literal_ko": "나를 판단하지 마",
+      "nuance_ko": "(더미) '뭐라 하지 마, 나도 알아'라는 장난스러운 변명입니다.",
+      "intonation_tip": "(더미) judge에 힘을 주고 끝을 살짝 올려 장난스럽게 말합니다.",
+      "example_work": ["A: Is that your third coffee today?", "B: Don't judge me. It's Monday."],
+      "example_daily": ["A: You ate the whole pizza?", "B: Don't judge me!"]
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# 올리지 않을 파일
+CLAUDE.md
+.claude/
+.env
+*.toml
+.DS_Store
+Thumbs.db
