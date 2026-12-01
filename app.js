@@ -1,7 +1,9 @@
-// StageSpeak — 4단계(기능): 강세 표시, 표현 클릭 → 해설 카드, 모드별 순서, 영상, 구간 반복·속도.
+// StageSpeak
+// 퀵 스터디: 상황 고르기 → 그 상황의 표현들 → 표현 자세히(작품 속 장면·뜻·예문·구간 듣기)
+// 딥 다이브: 작품 고르기 → 영상 + 탭(① 장면 ② 따라 부르기 ③ 표현) → 표현 누르면 아래에서 카드
 
-const state = { mode: null, songId: null };
-let DATA = { songs: [], expressions: [] };
+const state = { mode: null, songId: null, situationId: null, exprId: null };
+let DATA = { songs: [], expressions: [], situations: [] };
 
 const MODE_LABEL = { quick: '퀵 스터디', deep: '딥 다이브' };
 
@@ -16,19 +18,92 @@ function el(tag, text, className) {
 }
 
 function show(screenId) {
+  closeSheet();
   document.querySelectorAll('.screen').forEach((s) => { s.hidden = s.id !== screenId; });
   window.scrollTo(0, 0);
 }
 
-function findSong(id) {
-  return DATA.songs.find((s) => s.id === id);
+const findSong = (id) => DATA.songs.find((s) => s.id === id);
+const findExpr = (id) => DATA.expressions.find((e) => e.id === id);
+const expressionsOf = (songId) => DATA.expressions.filter((e) => e.song_id === songId);
+const songLabel = (song) => `${song.emoji || ''} ${song.work_ko} · ${song.title}`.trim();
+
+// ───────────── 퀵 스터디 ─────────────
+
+// ② 상황 카드
+function renderSituations() {
+  const list = $('situation-list');
+  list.replaceChildren();
+  (DATA.situations || []).forEach((sit) => {
+    const btn = el('button', null, 'choice situation');
+    btn.type = 'button';
+    btn.dataset.situation = sit.id;
+    btn.append(
+      el('span', sit.emoji, 'choice-icon'),
+      el('span', sit.tag, 'tag'),
+      el('span', sit.title, 'choice-title'),
+      el('small', sit.desc)
+    );
+    btn.addEventListener('click', () => openSituation(sit.id));
+    list.append(btn);
+  });
 }
 
-function expressionsOf(songId) {
-  return DATA.expressions.filter((e) => e.song_id === songId);
+// ③ 상황 속 표현 목록
+function openSituation(sitId) {
+  const sit = DATA.situations.find((s) => s.id === sitId);
+  if (!sit) return;
+  state.situationId = sitId;
+  $('sit-tag').textContent = `${sit.emoji} ${sit.tag}`;
+  $('sit-title').textContent = sit.title;
+  $('sit-desc').textContent = sit.desc;
+  const list = $('sit-expr-list');
+  list.replaceChildren();
+  sit.expr_ids.map(findExpr).filter(Boolean).forEach((e) => {
+    const song = findSong(e.song_id);
+    const btn = el('button', null, 'choice expr-choice');
+    btn.type = 'button';
+    btn.dataset.expr = e.id;
+    btn.append(
+      el('span', e.expression, 'choice-title en'),
+      el('small', short(e.nuance_ko)),
+      el('span', song ? songLabel(song) : '', 'from')
+    );
+    btn.addEventListener('click', () => openExprPage(e.id));
+    list.append(btn);
+  });
+  show('screen-situation');
 }
 
-// ② 작품 카드 그리기
+// 목록에는 뉘앙스 첫 문장만
+function short(text) {
+  const t = (text || '').replace(/^\(더미\)\s*/, '');
+  const cut = t.indexOf('. ');
+  return cut > 0 ? t.slice(0, cut + 1) : t;
+}
+
+// ④ 표현 자세히: 영상 + 카드(화면 안에)
+function openExprPage(exprId) {
+  const e = findExpr(exprId);
+  if (!e) return;
+  const song = findSong(e.song_id);
+  state.songId = e.song_id;
+  show('screen-expr');
+  renderVideo(song, $('expr-video'), e.start_sec);
+  $('expr-card-slot').append($('box-card'));
+  fillCard(e);
+}
+
+$('btn-to-song').addEventListener('click', () => {
+  const e = findExpr(state.exprId);
+  if (!e) return;
+  state.mode = 'deep';
+  openSong(e.song_id);
+});
+
+// ───────────── 딥 다이브 ─────────────
+
+// ② 작품 카드
 function renderWorkList() {
   const list = $('work-list');
   list.replaceChildren();
@@ -37,8 +112,8 @@ function renderWorkList() {
     btn.type = 'button';
     btn.dataset.song = song.id;
     btn.append(
-      el('span', `${song.emoji || ''} ${song.work_ko}`.trim(), 'work-name'),
-      el('br'),
+      el('span', song.emoji || '', 'choice-icon'),
+      el('span', song.work_ko, 'choice-title'),
       el('small', `${song.title} · ${song.mood}`)
     );
     btn.addEventListener('click', () => openSong(song.id));
@@ -63,7 +138,7 @@ function appendStressed(parent, text, stress) {
   if (cursor < text.length) parent.append(text.slice(cursor));
 }
 
-// ③ 가사: 한 줄씩, 청크는 " / "로 구분, 표현은 누를 수 있는 버튼
+// 가사: 한 줄씩, 청크는 " / "로 구분, 표현은 누를 수 있는 버튼
 function renderLyrics(song) {
   const box = $('lyrics');
   box.replaceChildren();
@@ -76,7 +151,7 @@ function renderLyrics(song) {
         btn.type = 'button';
         btn.dataset.expr = part.expr_id;
         appendStressed(btn, part.text, part.stress);
-        btn.addEventListener('click', () => openCard(part.expr_id));
+        btn.addEventListener('click', () => openSheet(part.expr_id));
         line.append(btn);
       } else {
         appendStressed(line, part.text, part.stress);
@@ -86,7 +161,7 @@ function renderLyrics(song) {
   });
 }
 
-// ③ 표현 목록: 누르면 해설 카드
+// 표현 탭: 누르면 카드
 function renderExprList(song) {
   const list = $('expr-list');
   list.replaceChildren();
@@ -94,42 +169,94 @@ function renderExprList(song) {
     const li = el('li');
     const btn = el('button', null, 'expr-item');
     btn.type = 'button';
-    btn.append(el('strong', e.expression), el('span', ' — ' + e.nuance_ko));
-    btn.addEventListener('click', () => openCard(e.id));
+    btn.append(el('strong', e.expression, 'en'), el('span', short(e.nuance_ko)));
+    btn.addEventListener('click', () => openSheet(e.id));
     li.append(btn);
     list.append(li);
   });
 }
 
-// 예문(A/B 대화)을 한 줄씩
+// 탭 전환
+function selectTab(tabId) {
+  document.querySelectorAll('[data-tab]').forEach((t) => {
+    const on = t.dataset.tab === tabId;
+    t.setAttribute('aria-selected', String(on));
+    $(t.dataset.tab).hidden = !on;
+  });
+}
+document.querySelectorAll('[data-tab]').forEach((t) => {
+  t.addEventListener('click', () => selectTab(t.dataset.tab));
+});
+
+function openSong(songId) {
+  const song = findSong(songId);
+  if (!song) return;
+  state.songId = songId;
+  $('song-title').textContent = `${song.work_ko} · ${song.title}`;
+  $('mode-label').textContent = `${MODE_LABEL[state.mode] || ''} · ${song.mood}`;
+  $('scene-text').textContent = song.scene_ko;
+  show('screen-learn');
+  renderVideo(song, $('box-video'), song.start_sec);
+  renderLyrics(song);
+  renderExprList(song);
+  selectTab('tab-scene'); // 딥 다이브는 장면 + 영상이 먼저 (AC6)
+}
+
+// ───────────── 해설 카드 ─────────────
+
 function fillLines(dd, lines) {
   dd.replaceChildren();
   [].concat(lines || []).forEach((t) => dd.append(el('p', t)));
 }
 
-// 해설 카드 열기: 4칸 채우기
-function openCard(exprId) {
-  const e = DATA.expressions.find((x) => x.id === exprId);
-  if (!e) return;
+function fillCard(e) {
   stopLoop();
+  state.exprId = e.id;
   currentExpr = e;
+  const song = findSong(e.song_id);
+  $('card-from').textContent = song ? songLabel(song) : '';
   $('card-expr').textContent = e.expression;
-  const nuance = $('card-nuance');
-  nuance.replaceChildren(
-    el('p', '직역: ' + e.literal_ko),
+  $('card-scene').textContent = e.scene_ko || '';
+  $('card-nuance').replaceChildren(
+    el('p', '직역: ' + e.literal_ko, 'literal'),
     el('p', '실제: ' + e.nuance_ko)
   );
   $('card-tip').textContent = e.intonation_tip;
   fillLines($('card-work'), e.example_work);
   fillLines($('card-daily'), e.example_daily);
   // 구간 시각이 없으면 "이 구간 듣기" 숨김 (AC9)
-  $('card-loop').hidden = !(Number.isFinite(e.start_sec) && Number.isFinite(e.end_sec) && findSong(e.song_id)?.youtube_id);
-  const card = $('box-card');
-  card.hidden = false;
-  card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  $('card-loop').hidden = !(Number.isFinite(e.start_sec) && Number.isFinite(e.end_sec) && song && song.youtube_id);
+  $('box-card').hidden = false;
 }
 
-// ── 영상 (YouTube IFrame Player API: 구간 이동·속도 조절에 필요) ──
+// 딥 다이브: 아래에서 올라오는 시트
+function openSheet(exprId) {
+  const e = findExpr(exprId);
+  if (!e) return;
+  const card = $('box-card');
+  card.classList.add('sheet');
+  document.querySelector('main').append(card);
+  fillCard(e);
+  $('backdrop').hidden = false;
+  card.scrollTop = 0;
+  $('btn-card-close').focus();
+}
+
+function closeSheet() {
+  stopLoop();
+  const card = $('box-card');
+  card.hidden = true;
+  card.classList.remove('sheet');
+  $('backdrop').hidden = true;
+}
+
+$('btn-card-close').addEventListener('click', closeSheet);
+$('backdrop').addEventListener('click', closeSheet);
+document.addEventListener('keydown', (ev) => {
+  if (ev.key === 'Escape' && $('box-card').classList.contains('sheet')) closeSheet();
+});
+
+// ───────────── 영상 (YouTube IFrame Player API: 구간 이동·속도 조절) ─────────────
 let player = null;      // 지금 화면의 유튜브 플레이어
 let loopTimer = null;   // 구간 반복 감시 타이머
 let rate = 1;           // 고른 재생 속도
@@ -151,26 +278,26 @@ function loadYouTubeApi() {
 }
 
 // youtube_id가 있으면 공식 영상 임베드, 없으면 안내 문구
-function renderVideo(song) {
+function renderVideo(song, box, startSec) {
   stopLoop();
   if (player && player.destroy) player.destroy();
   player = null;
-  const box = $('box-video');
-  box.replaceChildren(el('h3', '영상'));
-  if (!song.youtube_id) {
-    box.append(el('p', '영상 링크는 실제 콘텐츠 단계에서 연결돼요.', 'muted'));
+  document.querySelectorAll('.video-box').forEach((b) => b.replaceChildren());
+  if (!song || !song.youtube_id) {
+    box.append(el('p', '🎬 공식 영상은 실제 콘텐츠 단계에서 연결돼요.', 'muted video-empty'));
     return;
   }
   const holder = el('div');
   holder.id = 'player';
   box.append(holder);
+  const songId = song.id;
   loadYouTubeApi()
     .then(() => {
-      if (state.songId !== song.id) return; // 그 사이 다른 곡으로 바뀜
+      if (state.songId !== songId || !document.getElementById('player')) return; // 그 사이 화면이 바뀜
       player = new YT.Player('player', {
         host: 'https://www.youtube-nocookie.com',
         videoId: song.youtube_id,
-        playerVars: { start: Number(song.start_sec) || 0, rel: 0, playsinline: 1 },
+        playerVars: { start: Math.floor(Number(startSec) || 0), rel: 0, playsinline: 1 },
         events: { onReady: () => player.setPlaybackRate(rate) },
       });
     })
@@ -209,7 +336,7 @@ $('btn-loop').addEventListener('click', () => {
   else if (currentExpr) startLoop(currentExpr);
 });
 
-// 🐢 속도: 0.5× · 0.75× · 1×
+// 속도: 0.5× · 0.75× · 1×
 document.querySelectorAll('[data-rate]').forEach((btn) => {
   btn.addEventListener('click', () => {
     rate = Number(btn.dataset.rate);
@@ -218,36 +345,13 @@ document.querySelectorAll('[data-rate]').forEach((btn) => {
   });
 });
 
-// 모드별 순서 (AC6): 퀵 = 표현 목록 먼저 / 딥 = 장면 + 영상 먼저
-const ORDER = {
-  quick: ['box-cardlist', 'box-lyrics', 'box-video', 'box-scene'],
-  deep: ['box-scene', 'box-video', 'box-lyrics', 'box-cardlist'],
-};
-function arrangeByMode() {
-  const body = $('learn-body');
-  (ORDER[state.mode] || ORDER.deep).forEach((id) => body.append($(id)));
-}
+// ───────────── 화면 이동 ─────────────
 
-function openSong(songId) {
-  const song = findSong(songId);
-  if (!song) return;
-  state.songId = songId;
-  $('song-title').textContent = `${song.work_ko} · ${song.title}`;
-  $('mode-label').textContent = `${MODE_LABEL[state.mode] || ''} · ${song.mood}`;
-  $('scene-text').textContent = song.scene_ko;
-  renderVideo(song);
-  renderLyrics(song);
-  renderExprList(song);
-  arrangeByMode();
-  $('box-card').hidden = true;
-  show('screen-learn');
-}
-
-// ① 목적 고르기
+// ① 목적 고르기: 퀵 → 상황, 딥 → 작품
 document.querySelectorAll('[data-mode]').forEach((btn) => {
   btn.addEventListener('click', () => {
     state.mode = btn.dataset.mode;
-    show('screen-pick');
+    show(state.mode === 'quick' ? 'screen-situations' : 'screen-pick');
   });
 });
 
@@ -257,13 +361,14 @@ $('btn-unsure').addEventListener('click', () => {
   if (def) openSong(def.id);
 });
 
-// 뒤로 가기
+// 뒤로 가기 (영상은 멈추고 정리)
 document.querySelectorAll('[data-go]').forEach((btn) => {
-  btn.addEventListener('click', () => show(btn.dataset.go));
+  btn.addEventListener('click', () => {
+    if (player && player.destroy) player.destroy();
+    player = null;
+    show(btn.dataset.go);
+  });
 });
-
-// 카드 닫기
-$('btn-card-close').addEventListener('click', () => { stopLoop(); $('box-card').hidden = true; });
 
 // 데이터 불러오기
 fetch('data.json')
@@ -274,10 +379,11 @@ fetch('data.json')
   .then((data) => {
     DATA = data;
     renderWorkList();
+    renderSituations();
   })
   .catch((err) => {
     console.error(err);
-    $('work-list').replaceChildren(
-      el('p', '작품 목록을 불러오지 못했어요. 주소로 열었는지(파일 더블클릭 X) 확인해 주세요.', 'muted')
-    );
+    const msg = '내용을 불러오지 못했어요. 주소로 열었는지(파일 더블클릭 X) 확인해 주세요.';
+    $('work-list').replaceChildren(el('p', msg, 'muted'));
+    $('situation-list').replaceChildren(el('p', msg, 'muted'));
   });

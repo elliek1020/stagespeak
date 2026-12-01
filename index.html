@@ -10,16 +10,48 @@
   <main>
     <!-- 화면 ① 시작: 학습 목적 고르기 -->
     <section id="screen-start" class="screen">
+      <p class="eyebrow">Musical English</p>
       <h1>StageSpeak</h1>
-      <p>좋아하는 뮤지컬 넘버로 원어민 표현을 익혀요.</p>
+      <p class="lead">좋아하는 뮤지컬 넘버로 원어민 표현을 익혀요.</p>
       <h2>오늘은 어떻게 공부할까요?</h2>
       <div class="choices">
-        <button type="button" class="choice" data-mode="quick">퀵 스터디<br><small>5분, 바로 쓸 표현만</small></button>
-        <button type="button" class="choice" data-mode="deep">딥 다이브<br><small>장면과 감정선까지 음미하며</small></button>
+        <button type="button" class="choice" data-mode="quick">
+          <span class="choice-icon" aria-hidden="true">⚡</span>
+          퀵 스터디<br><small>지금 내 상황에 딱 맞는 표현 찾기</small>
+        </button>
+        <button type="button" class="choice" data-mode="deep">
+          <span class="choice-icon" aria-hidden="true">🎭</span>
+          딥 다이브<br><small>한 곡을 장면부터 따라 부르기까지</small>
+        </button>
       </div>
     </section>
 
-    <!-- 화면 ② 작품 고르기 -->
+    <!-- 퀵 ② 상황 고르기 -->
+    <section id="screen-situations" class="screen" hidden>
+      <button type="button" class="back" data-go="screen-start">← 처음으로</button>
+      <h2>요즘 이런 순간, 있었나요?</h2>
+      <p class="muted">상황을 고르면 원어민이 그때 쓰는 표현을 알려 드려요.</p>
+      <div id="situation-list" class="choices grid-2"></div>
+    </section>
+
+    <!-- 퀵 ③ 상황 속 표현들 -->
+    <section id="screen-situation" class="screen" hidden>
+      <button type="button" class="back" data-go="screen-situations">← 다른 상황</button>
+      <p id="sit-tag" class="eyebrow"></p>
+      <h2 id="sit-title"></h2>
+      <p id="sit-desc" class="muted"></p>
+      <div id="sit-expr-list" class="choices"></div>
+    </section>
+
+    <!-- 퀵 ④ 표현 자세히 -->
+    <section id="screen-expr" class="screen" hidden>
+      <button type="button" class="back" data-go="screen-situation">← 이 상황의 다른 표현</button>
+      <div id="expr-video" class="box video-box"></div>
+      <div id="expr-card-slot"></div>
+      <button type="button" id="btn-to-song" class="link">이 곡 전체 배우기 (딥 다이브) →</button>
+    </section>
+
+    <!-- 딥 ② 작품 고르기 -->
     <section id="screen-pick" class="screen" hidden>
       <button type="button" class="back" data-go="screen-start">← 처음으로</button>
       <h2>어떤 작품이 끌리세요?</h2>
@@ -30,38 +62,49 @@
       <button type="button" id="btn-unsure" class="link">잘 모르겠어요 → 추천받기</button>
     </section>
 
-    <!-- 화면 ③ 학습 -->
+    <!-- 딥 ③ 학습: 영상은 위에 고정, 나머지는 탭으로 하나씩 -->
     <section id="screen-learn" class="screen" hidden>
       <button type="button" class="back" data-go="screen-pick">← 다른 곡 고르기</button>
+      <p id="mode-label" class="eyebrow">모드</p>
       <h2 id="song-title">곡 제목</h2>
-      <p id="mode-label" class="muted">모드</p>
 
-      <div id="learn-body">
-        <div id="box-scene" class="box"><h3>장면</h3><p id="scene-text"></p></div>
-        <div id="box-video" class="box"><h3>영상</h3></div>
-        <div id="box-lyrics" class="box"><h3>따라 부르기</h3><div id="lyrics"></div></div>
-        <div id="box-cardlist" class="box"><h3>이 곡의 표현</h3><ul id="expr-list"></ul></div>
+      <div id="box-video" class="box video-box"></div>
+
+      <div class="tabs" role="tablist" aria-label="학습 순서">
+        <button type="button" role="tab" data-tab="tab-scene">① 장면</button>
+        <button type="button" role="tab" data-tab="tab-lyrics">② 따라 부르기</button>
+        <button type="button" role="tab" data-tab="tab-exprs">③ 표현</button>
       </div>
-
-      <aside id="box-card" class="box card" hidden>
-        <button type="button" id="btn-card-close" class="close" aria-label="카드 닫기">✕</button>
-        <h3 id="card-expr">[표현]</h3>
-        <dl>
-          <dt>직역 vs 실제 뉘앙스</dt><dd id="card-nuance">[뉘앙스]</dd>
-          <dt>억양·강세 팁</dt><dd id="card-tip">[팁]</dd>
-          <dt>직장 예문</dt><dd id="card-work">[직장 예문]</dd>
-          <dt>일상 예문</dt><dd id="card-daily">[일상 예문]</dd>
-        </dl>
-        <div id="card-loop" class="loop">
-          <button type="button" id="btn-loop">🔁 이 구간 듣기</button>
-          <span class="speed" role="group" aria-label="재생 속도">
-            <button type="button" data-rate="0.5">0.5×</button>
-            <button type="button" data-rate="0.75">0.75×</button>
-            <button type="button" data-rate="1" aria-pressed="true">1×</button>
-          </span>
-        </div>
-      </aside>
+      <div id="tab-scene" class="box panel" role="tabpanel"><p id="scene-text"></p></div>
+      <div id="tab-lyrics" class="box panel" role="tabpanel" hidden>
+        <p class="hint">노란 표현을 눌러 보세요. <span class="stress">분홍 글씨</span>는 힘주어 부르는 강세예요.</p>
+        <div id="lyrics"></div>
+      </div>
+      <div id="tab-exprs" class="box panel" role="tabpanel" hidden><ul id="expr-list"></ul></div>
     </section>
+
+    <!-- 해설 카드: 퀵에서는 화면 안에, 딥에서는 아래에서 올라오는 시트로 -->
+    <div id="backdrop" hidden></div>
+    <aside id="box-card" class="box card" hidden>
+      <button type="button" id="btn-card-close" class="close" aria-label="카드 닫기">✕</button>
+      <p id="card-from" class="eyebrow"></p>
+      <h3 id="card-expr">[표현]</h3>
+      <dl>
+        <dt>작품 속 장면</dt><dd id="card-scene"></dd>
+        <dt>직역 vs 실제 뉘앙스</dt><dd id="card-nuance">[뉘앙스]</dd>
+        <dt>억양·강세 팁</dt><dd id="card-tip">[팁]</dd>
+        <dt>직장 예문</dt><dd id="card-work" class="dialog">[직장 예문]</dd>
+        <dt>일상 예문</dt><dd id="card-daily" class="dialog">[일상 예문]</dd>
+      </dl>
+      <div id="card-loop" class="loop">
+        <button type="button" id="btn-loop">🔁 이 구간 듣기</button>
+        <span class="speed" role="group" aria-label="재생 속도">
+          <button type="button" data-rate="0.5">0.5×</button>
+          <button type="button" data-rate="0.75">0.75×</button>
+          <button type="button" data-rate="1" aria-pressed="true">1×</button>
+        </span>
+      </div>
+    </aside>
   </main>
 
   <footer>교육용 데모입니다. 가사와 영상의 저작권은 각 권리자에게 있습니다.</footer>
