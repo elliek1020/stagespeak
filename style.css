@@ -509,3 +509,7 @@ footer {
   color: var(--muted);
   padding: 24px 16px 32px;
 }
+
+/* 표현함 백업 */
+.backup { margin-top: 24px; }
+.backup h3 { color: var(--lavender); }

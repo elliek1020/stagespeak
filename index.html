@@ -111,6 +111,17 @@
       <h2>내 표현함</h2>
       <p class="muted">뜻을 떠올려 본 뒤 '뜻 확인하기'를 눌러 복습해요. 저장한 표현과 노트는 이 기기 브라우저에만 남아요.</p>
       <ul id="archive-list" class="archive-list"></ul>
+
+      <!-- 표현함 지킴이: 백업 파일로 내보내기 / 불러오기 (다른 기기·새 주소로 옮길 때) -->
+      <div class="backup box">
+        <h3>표현함 백업</h3>
+        <p class="muted small">방문 기록을 지우거나 다른 기기로 옮길 때를 대비해, 저장한 표현과 노트를 파일로 보관해 두세요.</p>
+        <div class="archive-actions">
+          <button type="button" id="btn-export" class="ghost">⬇ 백업 파일 내보내기</button>
+          <button type="button" id="btn-import" class="ghost">⬆ 백업 파일 불러오기</button>
+          <input type="file" id="import-file" accept=".json,application/json" hidden>
+        </div>
+      </div>
     </section>
 
     <!-- 해설 카드: 퀵에서는 화면 안에, 딥에서는 아래에서 올라오는 시트로 -->

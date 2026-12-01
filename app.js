@@ -302,12 +302,78 @@ let BOOKMARKS = loadBookmarks();
 function persistBookmarks() {
   try {
     localStorage.setItem(BM_KEY, JSON.stringify(BOOKMARKS));
+    askPersistentStorage();
     return true;
   } catch {
     toast('이 브라우저에서는 저장할 수 없어요.');
     return false;
   }
 }
+
+// 표현함 지킴이 ①: 브라우저에 "이 사이트 데이터는 공간이 부족해도 지우지 말아 달라"고 요청 (한 번만)
+let persistAsked = false;
+function askPersistentStorage() {
+  if (persistAsked || !navigator.storage || !navigator.storage.persist) return;
+  persistAsked = true;
+  navigator.storage.persisted()
+    .then((already) => already || navigator.storage.persist())
+    .catch(() => {}); // 지원하지 않거나 거절돼도 저장 자체는 그대로 됨
+}
+
+// 표현함 지킴이 ②: 백업 파일 내보내기 (서버 없이 이 기기에서 바로 파일로)
+function exportBookmarks() {
+  const ids = Object.keys(BOOKMARKS).filter(findExpr);
+  if (!ids.length) { toast('아직 저장한 표현이 없어요.'); return; }
+  const items = {};
+  ids.forEach((id) => {
+    items[id] = { expression: findExpr(id).expression, note: BOOKMARKS[id].note || '', saved_at: BOOKMARKS[id].saved_at };
+  });
+  const backup = { app: 'StageSpeak', type: 'bookmarks', version: 1, exported_at: new Date().toISOString(), items };
+  const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  const d = new Date();
+  const stamp = `${d.getFullYear()}${String(d.getMonth() + 1).padStart(2, '0')}${String(d.getDate()).padStart(2, '0')}`;
+  a.href = url;
+  a.download = `stagespeak-내표현함-${stamp}.json`;
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+  toast(`⬇ 표현 ${ids.length}개를 파일로 내보냈어요.`);
+}
+
+// 표현함 지킴이 ③: 백업 파일 불러오기. 이미 있는 표현은 그대로 두고, 없는 것만 더함
+function importBookmarks(text) {
+  let data;
+  try { data = JSON.parse(text); } catch { data = null; }
+  const items = data && data.app === 'StageSpeak' && data.type === 'bookmarks' && data.items;
+  if (!items || typeof items !== 'object') { toast('StageSpeak 백업 파일이 아니에요.'); return; }
+  let added = 0;
+  let kept = 0;
+  Object.entries(items).forEach(([id, bm]) => {
+    if (!findExpr(id) || !bm || typeof bm !== 'object') return; // 앱에 없는 표현은 건너뜀
+    if (BOOKMARKS[id]) { kept += 1; return; }
+    BOOKMARKS[id] = {
+      note: typeof bm.note === 'string' ? bm.note.slice(0, 300) : '',
+      saved_at: Number.isFinite(bm.saved_at) ? bm.saved_at : Date.now(),
+    };
+    added += 1;
+  });
+  if (added && !persistBookmarks()) return;
+  renderArchive();
+  toast(added ? `⬆ ${added}개를 불러왔어요.${kept ? ` (이미 있던 ${kept}개는 그대로)` : ''}` : '새로 더할 표현이 없어요.');
+}
+
+$('btn-export').addEventListener('click', exportBookmarks);
+$('btn-import').addEventListener('click', () => $('import-file').click());
+$('import-file').addEventListener('change', (ev) => {
+  const file = ev.target.files && ev.target.files[0];
+  ev.target.value = ''; // 같은 파일을 다시 골라도 동작하게
+  if (!file) return;
+  if (file.size > 1024 * 1024) { toast('파일이 너무 커요.'); return; }
+  file.text().then(importBookmarks).catch(() => toast('파일을 읽지 못했어요.'));
+});
 
 function updateArchiveCount() {
   $('archive-count').textContent = String(Object.keys(BOOKMARKS).filter(findExpr).length);
