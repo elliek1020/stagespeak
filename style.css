@@ -1,5 +1,6 @@
 /* 뼈대 단계: 최소한의 정리만. 색·글꼴은 5단계(디자인)에서 */
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 body { margin: 0; font-family: system-ui, sans-serif; line-height: 1.6; }
 main { max-width: 760px; margin: 0 auto; padding: 16px; }
 .choices { display: grid; gap: 12px; margin: 16px 0; }
@@ -12,3 +13,11 @@ button { min-height: 44px; font: inherit; cursor: pointer; }
 .loop { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .speed { display: inline-flex; gap: 4px; }
 footer { text-align: center; font-size: 0.85rem; color: #666; padding: 24px 16px; }
+/* 4단계 기능용 최소 표시 (색·글꼴 다듬기는 5단계) */
+.stress { font-weight: 700; color: #b5179e; }
+.sep { color: #999; }
+.expr { min-height: 44px; padding: 2px 6px; background: #fff3c4; border: 1px solid #e0b100; border-radius: 4px; }
+.expr-item { width: 100%; text-align: left; padding: 8px; background: none; border: 1px solid #ccc; }
+#expr-list { list-style: none; padding: 0; display: grid; gap: 8px; }
+.video { width: 100%; aspect-ratio: 16 / 9; border: 0; }
+.card dd p { margin: 0; }
